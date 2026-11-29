@@ -287,7 +287,11 @@ fn main() {
                 {
                     subarch = subarch.strip_prefix("eb").unwrap_or(subarch); // ignore endianness
                     subarch = subarch.split_once('-').unwrap_or((subarch, "")).0; // ignore vendor/os/env
-                    let (mut subarch, suffix) = subarch.rsplit_once('.').unwrap_or((subarch, "")); // .base/.main suffix
+                    let mut parts = subarch.split('.'); // .base/.main suffix
+                    let (mut subarch, suffix) = match (parts.next().unwrap(), parts.next()) {
+                        ("v8", Some("1m")) => ("v8.1m", parts.next().unwrap_or_default()),
+                        (arch, suffix) => (arch, suffix.unwrap_or_default()),
+                    };
                     let mut known = true;
                     // As of nightly-2026-09-09, there are the following "vN*" patterns:
                     // $ rustc +nightly -Z unstable-options --print all-target-specs-json | jq -r '. | to_entries[] | if .value.arch == "arm" then .key else empty end' | sed -E 's/^(arm|thumb)(eb)?//; s/\-.*$//' | LC_ALL=C sort -u | sed -E 's/^/"/g; s/$/"/g'
