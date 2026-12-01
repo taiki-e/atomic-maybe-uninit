@@ -12,6 +12,12 @@ Note: In this file, do not use the hard wrap in the middle of a sentence for com
 
 ## [Unreleased]
 
+- Work around LLVM bug causing SIGILL on Armv6+ with LLVM 20+. ([95c0b4f](https://github.com/taiki-e/atomic-maybe-uninit/commit/95c0b4fde51be83597795a762a100fe6df8e3374))
+
+- Improve LLVM version detection with non-rustup toolchain. ([9c62f4d](https://github.com/taiki-e/atomic-maybe-uninit/commit/9c62f4d41d599b87f8b30503ad5e8e32c75f60c6))
+
+- Improve compile-time detection of arm target features on stable. ([3b52f21](https://github.com/taiki-e/atomic-maybe-uninit/commit/3b52f214d92b06e6b6f4d500eea2aeb554cc21a5))
+
 ## [0.3.22] - 2026-11-21
 
 - Support BPF (experimental). ([#37](https://github.com/taiki-e/atomic-maybe-uninit/pull/37), [4cb7587](https://github.com/taiki-e/atomic-maybe-uninit/commit/4cb75877392fd61ef66d63925a23eeccdce7b9da))
