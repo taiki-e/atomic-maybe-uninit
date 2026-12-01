@@ -742,7 +742,7 @@ jobs:
           )
           printf '%s\n' "${HOME}"/riscv-isa-sim/bin >>"${GITHUB_PATH}"
           printf '%s\n' "${HOME}"/gcc-riscv64-linux-musl/bin >>"${GITHUB_PATH}"
-          qemu_version=11.1.3-patched.0
+          qemu_version=11.1.4-patched.0
           retry curl --proto '=https' --tlsv1.2 -fsSL --retry 10 "https://github.com/taiki-e/qemu/releases/download/v${qemu_version}/qemu-system-x86_64-linux.tar.zst" \
             | tar xf - --zstd
           sudo cp -r -- qemu/. /usr/local/
