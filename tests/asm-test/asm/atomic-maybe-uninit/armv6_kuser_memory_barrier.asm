@@ -1009,11 +1009,11 @@ asm_test::compare_exchange::u32::release_relaxed:
 asm_test::compare_exchange::u64::acqrel_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -1041,11 +1041,11 @@ asm_test::compare_exchange::u64::acqrel_seqcst:
 asm_test::compare_exchange::u64::seqcst_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -1073,11 +1073,11 @@ asm_test::compare_exchange::u64::seqcst_seqcst:
 asm_test::compare_exchange::u64::acqrel_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -1105,11 +1105,11 @@ asm_test::compare_exchange::u64::acqrel_acquire:
 asm_test::compare_exchange::u64::acqrel_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -1139,11 +1139,11 @@ asm_test::compare_exchange::u64::acqrel_relaxed:
 asm_test::compare_exchange::u64::acquire_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
 0:
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -1164,11 +1164,11 @@ asm_test::compare_exchange::u64::acquire_seqcst:
 asm_test::compare_exchange::u64::relaxed_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
 0:
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -1191,11 +1191,11 @@ asm_test::compare_exchange::u64::relaxed_seqcst:
 asm_test::compare_exchange::u64::release_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -1224,11 +1224,11 @@ asm_test::compare_exchange::u64::release_seqcst:
 asm_test::compare_exchange::u64::seqcst_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -1256,11 +1256,11 @@ asm_test::compare_exchange::u64::seqcst_acquire:
 asm_test::compare_exchange::u64::seqcst_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -1290,11 +1290,11 @@ asm_test::compare_exchange::u64::seqcst_relaxed:
 asm_test::compare_exchange::u64::acquire_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
 0:
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -1315,11 +1315,11 @@ asm_test::compare_exchange::u64::acquire_acquire:
 asm_test::compare_exchange::u64::acquire_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
 0:
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -1340,11 +1340,11 @@ asm_test::compare_exchange::u64::acquire_relaxed:
 asm_test::compare_exchange::u64::relaxed_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
 0:
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -1366,10 +1366,10 @@ asm_test::compare_exchange::u64::relaxed_acquire:
 
 asm_test::compare_exchange::u64::relaxed_relaxed:
         push              {r4, r5, r6, r7, r11, lr}
-        mov               r12, r3
-        mov               lr, r2
         ldr               r4, [sp, #0x18]
+        mov               r12, r3
         ldr               r5, [sp, #0x1c]
+        mov               lr, r2
 0:
         ldrexd            r2, r3, [r1]
         eor               r7, r3, r12
@@ -1389,11 +1389,11 @@ asm_test::compare_exchange::u64::relaxed_relaxed:
 asm_test::compare_exchange::u64::release_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -1422,11 +1422,11 @@ asm_test::compare_exchange::u64::release_acquire:
 asm_test::compare_exchange::u64::release_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -2269,11 +2269,11 @@ asm_test::compare_exchange_weak::u32::release_relaxed:
 asm_test::compare_exchange_weak::u64::acqrel_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         blx               r7
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -2292,11 +2292,11 @@ asm_test::compare_exchange_weak::u64::acqrel_seqcst:
 asm_test::compare_exchange_weak::u64::seqcst_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         blx               r7
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -2315,11 +2315,11 @@ asm_test::compare_exchange_weak::u64::seqcst_seqcst:
 asm_test::compare_exchange_weak::u64::acqrel_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         blx               r7
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -2338,11 +2338,11 @@ asm_test::compare_exchange_weak::u64::acqrel_acquire:
 asm_test::compare_exchange_weak::u64::acqrel_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         blx               r7
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -2363,11 +2363,11 @@ asm_test::compare_exchange_weak::u64::acqrel_relaxed:
 asm_test::compare_exchange_weak::u64::acquire_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -2385,11 +2385,11 @@ asm_test::compare_exchange_weak::u64::acquire_seqcst:
 asm_test::compare_exchange_weak::u64::relaxed_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -2410,11 +2410,11 @@ asm_test::compare_exchange_weak::u64::relaxed_seqcst:
 asm_test::compare_exchange_weak::u64::release_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         blx               r7
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -2436,11 +2436,11 @@ asm_test::compare_exchange_weak::u64::release_seqcst:
 asm_test::compare_exchange_weak::u64::seqcst_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         blx               r7
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -2459,11 +2459,11 @@ asm_test::compare_exchange_weak::u64::seqcst_acquire:
 asm_test::compare_exchange_weak::u64::seqcst_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         blx               r7
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -2484,11 +2484,11 @@ asm_test::compare_exchange_weak::u64::seqcst_relaxed:
 asm_test::compare_exchange_weak::u64::acquire_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -2506,11 +2506,11 @@ asm_test::compare_exchange_weak::u64::acquire_acquire:
 asm_test::compare_exchange_weak::u64::acquire_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -2530,11 +2530,11 @@ asm_test::compare_exchange_weak::u64::acquire_relaxed:
 asm_test::compare_exchange_weak::u64::relaxed_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
         eor               r9, r2, r8
@@ -2554,10 +2554,10 @@ asm_test::compare_exchange_weak::u64::relaxed_acquire:
 
 asm_test::compare_exchange_weak::u64::relaxed_relaxed:
         push              {r4, r5, r6, r7, r11, lr}
-        mov               r12, r3
-        mov               lr, r2
         ldr               r4, [sp, #0x18]
+        mov               r12, r3
         ldr               r5, [sp, #0x1c]
+        mov               lr, r2
         ldrexd            r2, r3, [r1]
         eor               r7, r3, r12
         eor               r6, r2, lr
@@ -2574,11 +2574,11 @@ asm_test::compare_exchange_weak::u64::relaxed_relaxed:
 asm_test::compare_exchange_weak::u64::release_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         blx               r7
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12
@@ -2600,11 +2600,11 @@ asm_test::compare_exchange_weak::u64::release_acquire:
 asm_test::compare_exchange_weak::u64::release_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mvn               r7, #95
-        mov               r12, r3
-        sub               r7, r7, #61440
-        mov               r8, r2
         ldr               r4, [sp, #0x20]
         ldr               r5, [sp, #0x24]
+        sub               r7, r7, #61440
+        mov               r12, r3
+        mov               r8, r2
         blx               r7
         ldrexd            r2, r3, [r1]
         eor               r6, r3, r12

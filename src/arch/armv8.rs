@@ -413,8 +413,9 @@ impl AtomicSwap for u64 {
                         dst = in(reg) dst,
                         r = out(reg) _,
                         // val pair - must be even-numbered and not R14
-                        in("r2") val.pair.lo,
-                        in("r3") val.pair.hi,
+                        // inout is needed because LLVM 20's fix for https://github.com/rust-lang/rust/issues/129585 is incomplete for Arm.
+                        inout("r2") val.pair.lo => _,
+                        inout("r3") val.pair.hi => _,
                         // prev pair - must be even-numbered and not R14
                         out("r0") prev_lo,
                         out("r1") prev_hi,
@@ -525,8 +526,9 @@ impl AtomicCompareExchange for u64 {
                         out("r2") prev_lo,
                         out("r3") prev_hi,
                         // new pair - must be even-numbered and not R14
-                        in("r4") new.pair.lo,
-                        in("r5") new.pair.hi,
+                        // inout is needed because LLVM 20's fix for https://github.com/rust-lang/rust/issues/129585 is incomplete for Arm.
+                        inout("r4") new.pair.lo => _,
+                        inout("r5") new.pair.hi => _,
                         // Do not use `preserves_flags` because ORRS and s! modify the condition flags.
                         options(nostack),
                     )

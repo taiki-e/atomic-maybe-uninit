@@ -321,6 +321,8 @@ run() {
     flags="${randomize_layout}"
     case "${target}" in
       *-linux-musl*) flags+=" -C target-feature=-crt-static" ;;
+      # error: `.json` target specs require -Zjson-target-spec to be added to the cargo invocation
+      armebv*-unknown-linux-gnueabi) export CARGO_UNSTABLE_JSON_TARGET_SPEC=true ;;
     esac
     skip=''
     case "${target}" in
