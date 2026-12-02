@@ -12,6 +12,8 @@ Note: In this file, do not use the hard wrap in the middle of a sentence for com
 
 ## [Unreleased]
 
+## [0.3.23] - 2026-12-02
+
 - Work around LLVM bug causing SIGILL on Armv6+ with LLVM 20+. ([95c0b4f](https://github.com/taiki-e/atomic-maybe-uninit/commit/95c0b4fde51be83597795a762a100fe6df8e3374))
 
 - Improve LLVM version detection with non-rustup toolchain. ([9c62f4d](https://github.com/taiki-e/atomic-maybe-uninit/commit/9c62f4d41d599b87f8b30503ad5e8e32c75f60c6))
@@ -543,7 +545,8 @@ This release includes improvements to platform support, various optimizations, [
 
 Initial release
 
-[Unreleased]: https://github.com/taiki-e/atomic-maybe-uninit/compare/v0.3.22...HEAD
+[Unreleased]: https://github.com/taiki-e/atomic-maybe-uninit/compare/v0.3.23...HEAD
+[0.3.23]: https://github.com/taiki-e/atomic-maybe-uninit/compare/v0.3.22...v0.3.23
 [0.3.22]: https://github.com/taiki-e/atomic-maybe-uninit/compare/v0.3.21...v0.3.22
 [0.3.21]: https://github.com/taiki-e/atomic-maybe-uninit/compare/v0.3.20...v0.3.21
 [0.3.20]: https://github.com/taiki-e/atomic-maybe-uninit/compare/v0.3.19...v0.3.20
