@@ -369,6 +369,14 @@ fn main() {
                     v7 |= known && subarch.starts_with("v7");
                     v6 |= v7 || known && subarch.starts_with("v6");
                     v5te |= v6 || known && subarch.starts_with("v5te");
+                } else {
+                    if env::var_os("ATOMIC_MAYBE_UNINIT_DENY_WARNINGS").is_some() {
+                        panic!("unrecognized Arm target: {target}")
+                    }
+                    println!(
+                        "cargo:warning={}: unrecognized Arm target: {target}",
+                        env!("CARGO_PKG_NAME")
+                    );
                 }
                 // All builtin targets that start with "thumb" enable thumb-mode, and
                 // some builtin targets that start with "arm" are also enable thumb-mode.
