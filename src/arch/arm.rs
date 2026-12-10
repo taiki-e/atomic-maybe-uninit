@@ -299,10 +299,15 @@ cfg_sel!({
                     };
                 }
             }
-            #[cfg(not(any(
-                target_feature = "thumb-mode",
-                atomic_maybe_uninit_target_feature = "thumb-mode",
-            )))]
+            #[cfg(all(
+                not(any(
+                    target_feature = "thumb-mode",
+                    atomic_maybe_uninit_target_feature = "thumb-mode",
+                )),
+                // Pre-23 LLVM incorrectly inlining cfg(not(target_feature = "thumb-mode")) code
+                // in #[instruction_set(arm::t32)] and causing compile error: https://godbolt.org/z/q7x8va46h
+                atomic_maybe_uninit_llvm_23_or_later,
+            ))]
             {
                 #[rustfmt::skip]
                 macro_rules! blx {
@@ -364,13 +369,22 @@ cfg_sel!({
             not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
         )))]
         cfg_sel!({
-            #[cfg(not(any(
-                target_feature = "thumb-mode",
-                atomic_maybe_uninit_target_feature = "thumb-mode",
-            )))]
+            #[cfg(any(
+                target_feature = "thumb2",
+                atomic_maybe_uninit_target_feature = "thumb2",
+                all(
+                    not(any(
+                        target_feature = "thumb-mode",
+                        atomic_maybe_uninit_target_feature = "thumb-mode",
+                    )),
+                    // Pre-23 LLVM incorrectly inlining cfg(not(target_feature = "thumb-mode")) code
+                    // in #[instruction_set(arm::t32)] and causing compile error: https://godbolt.org/z/q7x8va46h
+                    atomic_maybe_uninit_llvm_23_or_later,
+                ),
+            ))]
             {
                 // Adds S suffix if needed. We prefer instruction without S suffix,
-                // but pre-v7 Arm doesn't support thumb2 instructions.
+                // but only supported on Arm-mode or Thumb-mode with thumb2 instructions.
                 macro_rules! s {
                     ($op:tt, $operand:tt) => {
                         concat!($op, " ", $operand)
@@ -384,12 +398,12 @@ cfg_sel!({
                         )
                     };
                 }
-                macro_rules! if_arm {
+                macro_rules! if_thumb2 {
                     ($($tt:tt)*) => {
                         $($tt)*
                     };
                 }
-                macro_rules! if_thumb {
+                macro_rules! if_not_thumb2 {
                     ($($tt:tt)*) => {
                         ""
                     };
@@ -404,12 +418,12 @@ cfg_sel!({
                         concat!($op, "s ", $operand)
                     };
                 }
-                macro_rules! if_arm {
+                macro_rules! if_thumb2 {
                     ($($tt:tt)*) => {
                         ""
                     };
                 }
-                macro_rules! if_thumb {
+                macro_rules! if_not_thumb2 {
                     ($($tt:tt)*) => {
                         $($tt)*
                     };
@@ -801,21 +815,21 @@ macro_rules! atomic {
                     let mut r: i32;
                     asm!(
                         "2:", // 'retry:
-                            "ldr {out}, [r2]",                       // atomic { out = *r2 }
-                            s!("mov", "r0, {out}"),                  // r0 = out
-                            "cmp {out}, {old}",                      // if out == old { Z = 1 } else { Z = 0 }
-                            "bne 3f",                                // if Z == 0 { jump 'cmp-fail }
-                            s!("mov", "r1, {new}"),                  // r1 = new
-                            blx!("{kuser_cmpxchg}"),                 // atomic { if *r2 == r0 { *r2 = r1; r0 = 0; C = 1 } else { r0 = nonzero; C = 0 } }
-                            "bcc 2b",                                // if C == 0 { jump 'retry }
-                            "b 4f",                                  // jump 'success
+                            "ldr {out}, [r2]",                          // atomic { out = *r2 }
+                            s!("mov", "r0, {out}"),                     // r0 = out
+                            "cmp {out}, {old}",                         // if out == old { Z = 1 } else { Z = 0 }
+                            "bne 3f",                                   // if Z == 0 { jump 'cmp-fail }
+                            s!("mov", "r1, {new}"),                     // r1 = new
+                            blx!("{kuser_cmpxchg}"),                    // atomic { if *r2 == r0 { *r2 = r1; r0 = 0; C = 1 } else { r0 = nonzero; C = 0 } }
+                            "bcc 2b",                                   // if C == 0 { jump 'retry }
+                            "b 4f",                                     // jump 'success
                         "3:", // 'cmp-fail:
                             // (KUSER_CMPXCHG - 32) == KUSER_MEMORY_BARRIER
-                            if_arm!("sub r3, {kuser_cmpxchg}, #32"), // r3 = kuser_cmpxchg - 32
-                            if_thumb!("movs r3, {kuser_cmpxchg}"),   // r3 = kuser_cmpxchg
-                            if_thumb!("subs r3, #32"),               // r3 -= 32
-                            blx!("r3"),                              // fence
-                            s!("mov", "r0, #1"),                     // r0 = 1
+                            if_thumb2!("sub r3, {kuser_cmpxchg}, #32"), // r3 = kuser_cmpxchg - 32
+                            if_not_thumb2!("movs r3, {kuser_cmpxchg}"), // r3 = kuser_cmpxchg
+                            if_not_thumb2!("subs r3, #32"),             // r3 -= 32
+                            blx!("r3"),                                 // fence
+                            s!("mov", "r0, #1"),                        // r0 = 1
                         "4:", // 'success:
                         old = in(reg) old,
                         new = in(reg) new,
@@ -938,14 +952,14 @@ macro_rules! atomic_sub_word {
                             // See also create_sub_word_mask_values.
                             asm!(
                                 "2:", // 'retry:
-                                    "ldr {out}, [r2]",                    // atomic { out = *r2 }
-                                    s!("mov", "r0, {out}"),               // r0 = out
-                                    if_arm!("and r1, {out}, {inv_mask}"), // r1 = out & inv_mask
-                                    if_thumb!("movs r1, {out}"),          // r1 = out
-                                    if_thumb!("ands r1, {inv_mask}"),     // r1 &= inv_mask
-                                    s!("orr", "r1, {val}"),               // r1 |= val
-                                    blx!("{kuser_cmpxchg}"),              // atomic { if *r2 == r0 { *r2 = r1; r0 = 0; C = 1 } else { r0 = nonzero; C = 0 } }
-                                    "bcc 2b",                             // if C == 0 { jump 'retry }
+                                    "ldr {out}, [r2]",                       // atomic { out = *r2 }
+                                    s!("mov", "r0, {out}"),                  // r0 = out
+                                    if_thumb2!("and r1, {out}, {inv_mask}"), // r1 = out & inv_mask
+                                    if_not_thumb2!("movs r1, {out}"),        // r1 = out
+                                    if_not_thumb2!("ands r1, {inv_mask}"),   // r1 &= inv_mask
+                                    s!("orr", "r1, {val}"),                  // r1 |= val
+                                    blx!("{kuser_cmpxchg}"),                 // atomic { if *r2 == r0 { *r2 = r1; r0 = 0; C = 1 } else { r0 = nonzero; C = 0 } }
+                                    "bcc 2b",                                // if C == 0 { jump 'retry }
                                 val = in(reg) lsl(crate::utils::extend32::$ty::zero(val), shift),
                                 out = out(reg) out,
                                 inv_mask = in(reg) !mask,
@@ -983,10 +997,19 @@ macro_rules! atomic_sub_word {
                         unsafe {
                             // Implement sub-word atomic operations using word-sized CAS loop.
                             // See also create_sub_word_mask_values.
-                            #[cfg(not(any(
-                                target_feature = "thumb-mode",
-                                atomic_maybe_uninit_target_feature = "thumb-mode",
-                            )))]
+                            #[cfg(any(
+                                target_feature = "thumb2",
+                                atomic_maybe_uninit_target_feature = "thumb2",
+                                all(
+                                    not(any(
+                                        target_feature = "thumb-mode",
+                                        atomic_maybe_uninit_target_feature = "thumb-mode",
+                                    )),
+                                    // Pre-23 LLVM incorrectly inlining cfg(not(target_feature = "thumb-mode")) code
+                                    // in #[instruction_set(arm::t32)] and causing compile error: https://godbolt.org/z/q7x8va46h
+                                    atomic_maybe_uninit_llvm_23_or_later,
+                                ),
+                            ))]
                             asm!(
                                 "2:", // 'retry:
                                     "ldr r0, [r2]",                 // atomic { r0 = *r2 }
@@ -1022,10 +1045,19 @@ macro_rules! atomic_sub_word {
                                 // Do not use `preserves_flags` because CMP and __kuser_cmpxchg modify the condition flags.
                                 // Do not use `nostack` because __kuser_cmpxchg may push to stack.
                             );
-                            #[cfg(any(
-                                target_feature = "thumb-mode",
-                                atomic_maybe_uninit_target_feature = "thumb-mode",
-                            ))]
+                            #[cfg(not(any(
+                                target_feature = "thumb2",
+                                atomic_maybe_uninit_target_feature = "thumb2",
+                                all(
+                                    not(any(
+                                        target_feature = "thumb-mode",
+                                        atomic_maybe_uninit_target_feature = "thumb-mode",
+                                    )),
+                                    // Pre-23 LLVM incorrectly inlining cfg(not(target_feature = "thumb-mode")) code
+                                    // in #[instruction_set(arm::t32)] and causing compile error: https://godbolt.org/z/q7x8va46h
+                                    atomic_maybe_uninit_llvm_23_or_later,
+                                ),
+                            )))]
                             asm!(
                                 "sub sp, #8",
                                 "str r3, [sp]",
@@ -1489,10 +1521,19 @@ impl AtomicCompareExchange for u64 {
             let out_ptr = out.as_mut_ptr();
             let new = new.as_ptr();
             let mut r: i32;
-            #[cfg(not(any(
-                target_feature = "thumb-mode",
-                atomic_maybe_uninit_target_feature = "thumb-mode",
-            )))]
+            #[cfg(any(
+                target_feature = "thumb2",
+                atomic_maybe_uninit_target_feature = "thumb2",
+                all(
+                    not(any(
+                        target_feature = "thumb-mode",
+                        atomic_maybe_uninit_target_feature = "thumb-mode",
+                    )),
+                    // Pre-23 LLVM incorrectly inlining cfg(not(target_feature = "thumb-mode")) code
+                    // in #[instruction_set(arm::t32)] and causing compile error: https://godbolt.org/z/q7x8va46h
+                    atomic_maybe_uninit_llvm_23_or_later,
+                ),
+            ))]
             asm!(
                 "2:", // 'retry:
                     "ldr r0, [r2]",            // atomic { r0 = *r2 }
@@ -1529,10 +1570,19 @@ impl AtomicCompareExchange for u64 {
                 // Do not use `preserves_flags` because ORRS and __kuser_cmpxchg64 modify the condition flags.
                 // Do not use `nostack` because __kuser_cmpxchg64 pushes to stack.
             );
-            #[cfg(any(
-                target_feature = "thumb-mode",
-                atomic_maybe_uninit_target_feature = "thumb-mode",
-            ))]
+            #[cfg(not(any(
+                target_feature = "thumb2",
+                atomic_maybe_uninit_target_feature = "thumb2",
+                all(
+                    not(any(
+                        target_feature = "thumb-mode",
+                        atomic_maybe_uninit_target_feature = "thumb-mode",
+                    )),
+                    // Pre-23 LLVM incorrectly inlining cfg(not(target_feature = "thumb-mode")) code
+                    // in #[instruction_set(arm::t32)] and causing compile error: https://godbolt.org/z/q7x8va46h
+                    atomic_maybe_uninit_llvm_23_or_later,
+                ),
+            )))]
             asm!(
                 "sub sp, #8",
                 "str r3, [sp]",
