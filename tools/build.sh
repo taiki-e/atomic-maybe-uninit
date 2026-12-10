@@ -273,7 +273,7 @@ build() {
   local args=("${base_args[@]}")
   local target_rustflags="${base_rustflags}"
   local rustc_target_flags=()
-  if ! grep -Eq "^${target}$" <<<"${rustc_target_list}" || [[ -f "target-specs/${target}.json" ]]; then
+  if ! grep -Fxq -- "${target}" <<<"${rustc_target_list}" || [[ -f "target-specs/${target}.json" ]]; then
     if [[ "${target}" == "avr-none" ]]; then
       target=avr-unknown-gnu-atmega2560 # custom target
     fi
@@ -306,7 +306,7 @@ build() {
     rustc_target_flags+=(--target "${target}")
   fi
   local cfgs
-  if grep -Eq "^${target}$" <<<"${rustup_target_list}"; then
+  if grep -Fxq -- "${target}" <<<"${rustup_target_list}"; then
     cfgs=$(RUSTC_BOOTSTRAP=1 rustc ${pre_args[@]+"${pre_args[@]}"} --print cfg ${rustc_target_flags[@]+"${rustc_target_flags[@]}"})
     retry rustup ${pre_args[@]+"${pre_args[@]}"} target add "${target}" &>/dev/null
     # core/alloc/std sets feature(strict_provenance_lints), so we cannot use
@@ -317,7 +317,7 @@ build() {
     if [[ -n "${TESTS:-}" ]]; then
       if is_no_std "${target}"; then
         args+=(-Z build-std="core,alloc")
-      elif grep -Eq '^panic="abort"' <<<"${cfgs}"; then
+      elif grep -Fxq 'panic="abort"' <<<"${cfgs}"; then
         args+=(-Z build-std="panic_abort,std")
       else
         args+=(-Z build-std)
@@ -402,7 +402,7 @@ build() {
   case "${target}" in
     x86_64*)
       # Apple and Windows (except Windows 7, since Rust 1.78) targets are +cmpxchg16b by default
-      if ! grep -Eq '^target_feature="cmpxchg16b"' <<<"${cfgs}"; then
+      if ! grep -Fxq 'target_feature="cmpxchg16b"' <<<"${cfgs}"; then
         CARGO_TARGET_DIR="${target_dir}/cmpxchg16b" \
           RUSTFLAGS="${target_rustflags} -C target-feature=+cmpxchg16b" \
           x_cargo "${args[@]}" "$@"
@@ -411,7 +411,7 @@ build() {
         RUSTFLAGS="${target_rustflags} -C target-feature=+cmpxchg16b --cfg atomic_maybe_uninit_no_outline_atomics" \
         x_cargo "${args[@]}" "$@"
       # SSE/AVX is incompatible with soft-float ABI: https://github.com/rust-lang/rust/pull/160302
-      if grep -Eq '^target_feature="sse"' <<<"${cfgs}"; then
+      if grep -Fxq 'target_feature="sse"' <<<"${cfgs}"; then
         CARGO_TARGET_DIR="${target_dir}/cmpxchg16b-avx" \
           RUSTFLAGS="${target_rustflags} -C target-feature=+cmpxchg16b,+avx" \
           x_cargo "${args[@]}" "$@"
@@ -433,12 +433,12 @@ build() {
       ;;
     aarch64* | arm64*)
       # macOS is +lse,+lse2,+rcpc by default
-      if ! grep -Eq '^target_feature="lse"' <<<"${cfgs}"; then
+      if ! grep -Fxq 'target_feature="lse"' <<<"${cfgs}"; then
         CARGO_TARGET_DIR="${target_dir}/lse" \
           RUSTFLAGS="${target_rustflags} -C target-feature=+lse" \
           x_cargo "${args[@]}" "$@"
       fi
-      if ! grep -Eq '^target_feature="rcpc"' <<<"${cfgs}"; then
+      if ! grep -Fxq 'target_feature="rcpc"' <<<"${cfgs}"; then
         CARGO_TARGET_DIR="${target_dir}/rcpc" \
           RUSTFLAGS="${target_rustflags} -C target-feature=+rcpc" \
           x_cargo "${args[@]}" "$@"

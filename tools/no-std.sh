@@ -156,7 +156,7 @@ run() {
     target=avr-unknown-gnu-atmega2560 # custom target
   fi
   local target_flags=()
-  if ! grep -Eq "^${target}$" <<<"${rustc_target_list}" || [[ -f "target-specs/${target}.json" ]]; then
+  if ! grep -Fxq -- "${target}" <<<"${rustc_target_list}" || [[ -f "target-specs/${target}.json" ]]; then
     if [[ "${target}" == "riscv64im-unknown-none-elf" ]]; then
       target=riscv64i-unknown-none-elf # custom target
     fi
@@ -233,7 +233,7 @@ run() {
     bpf*) ;;
     *) args+=("${target_flags[@]}") ;;
   esac
-  if grep -Eq "^${target}$" <<<"${rustup_target_list}"; then
+  if grep -Fxq -- "${target}" <<<"${rustup_target_list}"; then
     retry rustup ${pre_args[@]+"${pre_args[@]}"} target add "${target}" &>/dev/null
   elif [[ -n "${nightly}" ]]; then
     case "${target}" in
