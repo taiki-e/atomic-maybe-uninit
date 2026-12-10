@@ -61,7 +61,10 @@ compile_error!(
     "atomic_maybe_uninit_test_prefer_kuser_memory_barrier/atomic_maybe_uninit_test_prefer_kuser_cmpxchg can only be used on Linux/Android"
 );
 #[cfg(atomic_maybe_uninit_use_cp15_barrier)]
-#[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
+#[cfg(not(all(
+    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
+    not(any(target_feature = "mclass", atomic_maybe_uninit_target_feature = "mclass")),
+)))]
 compile_error!("atomic_maybe_uninit_use_cp15_barrier can only be used on Armv6+");
 
 cfg_sel!({
