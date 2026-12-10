@@ -326,9 +326,10 @@ macro_rules! atomic_load_store {
                     )))]
                     match order {
                         // leon_nop for GRLIB-TN-0009
-                        Ordering::Relaxed => atomic_store!(concat!(leon_nop!(), leon_nop!()), ""),
-                        Ordering::Release => atomic_store!(concat!(leon_nop!(), leon_nop!()), "stbar"),
-                        Ordering::SeqCst => atomic_store!(concat!("stbar\n", leon_align!(), "ldstub [%sp-1], %g0"), "stbar"),
+                        // This is required on both sides because LLVM cannot recognize that asm begins and ends with store.
+                        Ordering::Relaxed => atomic_store!(concat!(leon_nop!(), leon_nop!()), concat!(leon_nop!(), leon_nop!())),
+                        Ordering::Release => atomic_store!(concat!(leon_nop!(), leon_nop!()), concat!("stbar\n", leon_nop!())),
+                        Ordering::SeqCst => atomic_store!(concat!("stbar\n", leon_align!(), "ldstub [%sp-1], %g0"), concat!("stbar\n", leon_nop!())),
                         _ => crate::utils::unreachable_unchecked(),
                     }
                 }

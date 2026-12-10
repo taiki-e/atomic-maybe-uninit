@@ -3551,14 +3551,20 @@ asm_test::swap::u32::release:
 asm_test::store::u8::seqcst:
         save              %sp, -96, %sp
         stbar
+        nop
         stb               %i1, [ %i0 ]
         stbar
+        nop
+        nop
+        nop
         ldstub            [ %sp + -1 ], %g0
         ret
         restore
 
 asm_test::store::u8::relaxed:
         save              %sp, -96, %sp
+        nop
+        nop
         stb               %i1, [ %i0 ]
         nop
         nop
@@ -3568,6 +3574,7 @@ asm_test::store::u8::relaxed:
 asm_test::store::u8::release:
         save              %sp, -96, %sp
         stbar
+        nop
         stb               %i1, [ %i0 ]
         nop
         nop
@@ -3577,14 +3584,20 @@ asm_test::store::u8::release:
 asm_test::store::u16::seqcst:
         save              %sp, -96, %sp
         stbar
+        nop
         sth               %i1, [ %i0 ]
         stbar
+        nop
+        nop
+        nop
         ldstub            [ %sp + -1 ], %g0
         ret
         restore
 
 asm_test::store::u16::relaxed:
         save              %sp, -96, %sp
+        nop
+        nop
         sth               %i1, [ %i0 ]
         nop
         nop
@@ -3594,6 +3607,7 @@ asm_test::store::u16::relaxed:
 asm_test::store::u16::release:
         save              %sp, -96, %sp
         stbar
+        nop
         sth               %i1, [ %i0 ]
         nop
         nop
@@ -3603,14 +3617,20 @@ asm_test::store::u16::release:
 asm_test::store::u32::seqcst:
         save              %sp, -96, %sp
         stbar
+        nop
         st                %i1, [ %i0 ]
         stbar
+        nop
+        nop
+        nop
         ldstub            [ %sp + -1 ], %g0
         ret
         restore
 
 asm_test::store::u32::relaxed:
         save              %sp, -96, %sp
+        nop
+        nop
         st                %i1, [ %i0 ]
         nop
         nop
@@ -3620,6 +3640,7 @@ asm_test::store::u32::relaxed:
 asm_test::store::u32::release:
         save              %sp, -96, %sp
         stbar
+        nop
         st                %i1, [ %i0 ]
         nop
         nop
