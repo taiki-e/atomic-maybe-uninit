@@ -13,18 +13,18 @@ asm_test::compare_exchange::u8::acqrel_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -49,18 +49,18 @@ asm_test::compare_exchange::u8::seqcst_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -85,18 +85,18 @@ asm_test::compare_exchange::u8::acqrel_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -121,18 +121,18 @@ asm_test::compare_exchange::u8::acqrel_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -157,18 +157,18 @@ asm_test::compare_exchange::u8::acquire_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -193,18 +193,18 @@ asm_test::compare_exchange::u8::relaxed_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -229,18 +229,18 @@ asm_test::compare_exchange::u8::release_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -265,18 +265,18 @@ asm_test::compare_exchange::u8::seqcst_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -301,18 +301,18 @@ asm_test::compare_exchange::u8::seqcst_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -336,18 +336,18 @@ asm_test::compare_exchange::u8::acquire_acquire:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -371,18 +371,18 @@ asm_test::compare_exchange::u8::acquire_relaxed:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -406,18 +406,18 @@ asm_test::compare_exchange::u8::relaxed_acquire:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -441,18 +441,18 @@ asm_test::compare_exchange::u8::relaxed_relaxed:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         beq               a13, a3, 2f
         movi.n            a3, 1
@@ -476,18 +476,18 @@ asm_test::compare_exchange::u8::release_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -512,18 +512,18 @@ asm_test::compare_exchange::u8::release_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         beq               a13, a3, 2f
         movi.n            a3, 1
@@ -552,18 +552,18 @@ asm_test::compare_exchange::u16::acqrel_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -593,18 +593,18 @@ asm_test::compare_exchange::u16::seqcst_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -634,18 +634,18 @@ asm_test::compare_exchange::u16::acqrel_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -675,18 +675,18 @@ asm_test::compare_exchange::u16::acqrel_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -716,18 +716,18 @@ asm_test::compare_exchange::u16::acquire_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -757,18 +757,18 @@ asm_test::compare_exchange::u16::relaxed_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -798,18 +798,18 @@ asm_test::compare_exchange::u16::release_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -839,18 +839,18 @@ asm_test::compare_exchange::u16::seqcst_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -880,18 +880,18 @@ asm_test::compare_exchange::u16::seqcst_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -920,18 +920,18 @@ asm_test::compare_exchange::u16::acquire_acquire:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -960,18 +960,18 @@ asm_test::compare_exchange::u16::acquire_relaxed:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -1000,18 +1000,18 @@ asm_test::compare_exchange::u16::relaxed_acquire:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -1040,18 +1040,18 @@ asm_test::compare_exchange::u16::relaxed_relaxed:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         beq               a13, a3, 3f
         movi.n            a3, 1
@@ -1080,18 +1080,18 @@ asm_test::compare_exchange::u16::release_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -1121,18 +1121,18 @@ asm_test::compare_exchange::u16::release_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         beq               a13, a3, 3f
         movi.n            a3, 1
@@ -1151,7 +1151,7 @@ asm_test::compare_exchange::u32::acqrel_seqcst:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1170,7 +1170,7 @@ asm_test::compare_exchange::u32::seqcst_seqcst:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1189,7 +1189,7 @@ asm_test::compare_exchange::u32::acqrel_acquire:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1208,7 +1208,7 @@ asm_test::compare_exchange::u32::acqrel_relaxed:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1227,7 +1227,7 @@ asm_test::compare_exchange::u32::acquire_seqcst:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1246,7 +1246,7 @@ asm_test::compare_exchange::u32::relaxed_seqcst:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1265,7 +1265,7 @@ asm_test::compare_exchange::u32::release_seqcst:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1284,7 +1284,7 @@ asm_test::compare_exchange::u32::seqcst_acquire:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1303,7 +1303,7 @@ asm_test::compare_exchange::u32::seqcst_relaxed:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1321,7 +1321,7 @@ asm_test::compare_exchange::u32::acquire_acquire:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1339,7 +1339,7 @@ asm_test::compare_exchange::u32::acquire_relaxed:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1357,7 +1357,7 @@ asm_test::compare_exchange::u32::relaxed_acquire:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1374,7 +1374,7 @@ asm_test::compare_exchange::u32::relaxed_relaxed:
         wsr.scompare1     a8
         s32c1i            a4, a2, 0
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1393,7 +1393,7 @@ asm_test::compare_exchange::u32::release_acquire:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1411,7 +1411,7 @@ asm_test::compare_exchange::u32::release_relaxed:
         wsr.scompare1     a8
         s32c1i            a4, a2, 0
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -1435,18 +1435,18 @@ asm_test::compare_exchange_weak::u8::acqrel_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1471,18 +1471,18 @@ asm_test::compare_exchange_weak::u8::seqcst_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1507,18 +1507,18 @@ asm_test::compare_exchange_weak::u8::acqrel_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1543,18 +1543,18 @@ asm_test::compare_exchange_weak::u8::acqrel_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1579,18 +1579,18 @@ asm_test::compare_exchange_weak::u8::acquire_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1615,18 +1615,18 @@ asm_test::compare_exchange_weak::u8::relaxed_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1651,18 +1651,18 @@ asm_test::compare_exchange_weak::u8::release_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1687,18 +1687,18 @@ asm_test::compare_exchange_weak::u8::seqcst_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1723,18 +1723,18 @@ asm_test::compare_exchange_weak::u8::seqcst_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1758,18 +1758,18 @@ asm_test::compare_exchange_weak::u8::acquire_acquire:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1793,18 +1793,18 @@ asm_test::compare_exchange_weak::u8::acquire_relaxed:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1828,18 +1828,18 @@ asm_test::compare_exchange_weak::u8::relaxed_acquire:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1863,18 +1863,18 @@ asm_test::compare_exchange_weak::u8::relaxed_relaxed:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         beq               a13, a3, 2f
         movi.n            a3, 1
@@ -1898,18 +1898,18 @@ asm_test::compare_exchange_weak::u8::release_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         memw
         beq               a13, a3, 2f
@@ -1934,18 +1934,18 @@ asm_test::compare_exchange_weak::u8::release_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 0:
         and               a14, a2, a9
         bne               a14, a10, 1f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 0b
-        movi.n            a13, 1
+        movi              a13, 1
 1:
         beq               a13, a3, 2f
         movi.n            a3, 1
@@ -1974,18 +1974,18 @@ asm_test::compare_exchange_weak::u16::acqrel_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2015,18 +2015,18 @@ asm_test::compare_exchange_weak::u16::seqcst_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2056,18 +2056,18 @@ asm_test::compare_exchange_weak::u16::acqrel_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2097,18 +2097,18 @@ asm_test::compare_exchange_weak::u16::acqrel_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2138,18 +2138,18 @@ asm_test::compare_exchange_weak::u16::acquire_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2179,18 +2179,18 @@ asm_test::compare_exchange_weak::u16::relaxed_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2220,18 +2220,18 @@ asm_test::compare_exchange_weak::u16::release_seqcst:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2261,18 +2261,18 @@ asm_test::compare_exchange_weak::u16::seqcst_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2302,18 +2302,18 @@ asm_test::compare_exchange_weak::u16::seqcst_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2342,18 +2342,18 @@ asm_test::compare_exchange_weak::u16::acquire_acquire:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2382,18 +2382,18 @@ asm_test::compare_exchange_weak::u16::acquire_relaxed:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2422,18 +2422,18 @@ asm_test::compare_exchange_weak::u16::relaxed_acquire:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2462,18 +2462,18 @@ asm_test::compare_exchange_weak::u16::relaxed_relaxed:
         and               a12, a2, a12
         movi.n            a3, 0
         mov.n             a13, a3
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         beq               a13, a3, 3f
         movi.n            a3, 1
@@ -2502,18 +2502,18 @@ asm_test::compare_exchange_weak::u16::release_acquire:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         memw
         beq               a13, a3, 3f
@@ -2543,18 +2543,18 @@ asm_test::compare_exchange_weak::u16::release_relaxed:
         movi.n            a3, 0
         mov.n             a13, a3
         memw
-        l32i.n            a2, a12, 0
+        l32i              a2, a12, 0
 1:
         and               a14, a2, a9
         bne               a14, a10, 2f
-        mov.n             a14, a2
+        or                a14, a2, a2
         wsr.scompare1     a14
         xor               a2, a14, a11
         and               a2, a2, a9
         xor               a2, a2, a14
         s32c1i            a2, a12, 0
         bne               a14, a2, 1b
-        movi.n            a13, 1
+        movi              a13, 1
 2:
         beq               a13, a3, 3f
         movi.n            a3, 1
@@ -2573,7 +2573,7 @@ asm_test::compare_exchange_weak::u32::acqrel_seqcst:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2592,7 +2592,7 @@ asm_test::compare_exchange_weak::u32::seqcst_seqcst:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2611,7 +2611,7 @@ asm_test::compare_exchange_weak::u32::acqrel_acquire:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2630,7 +2630,7 @@ asm_test::compare_exchange_weak::u32::acqrel_relaxed:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2649,7 +2649,7 @@ asm_test::compare_exchange_weak::u32::acquire_seqcst:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2668,7 +2668,7 @@ asm_test::compare_exchange_weak::u32::relaxed_seqcst:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2687,7 +2687,7 @@ asm_test::compare_exchange_weak::u32::release_seqcst:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2706,7 +2706,7 @@ asm_test::compare_exchange_weak::u32::seqcst_acquire:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2725,7 +2725,7 @@ asm_test::compare_exchange_weak::u32::seqcst_relaxed:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2743,7 +2743,7 @@ asm_test::compare_exchange_weak::u32::acquire_acquire:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2761,7 +2761,7 @@ asm_test::compare_exchange_weak::u32::acquire_relaxed:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2779,7 +2779,7 @@ asm_test::compare_exchange_weak::u32::relaxed_acquire:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2796,7 +2796,7 @@ asm_test::compare_exchange_weak::u32::relaxed_relaxed:
         wsr.scompare1     a8
         s32c1i            a4, a2, 0
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2815,7 +2815,7 @@ asm_test::compare_exchange_weak::u32::release_acquire:
         s32c1i            a4, a2, 0
         memw
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2833,7 +2833,7 @@ asm_test::compare_exchange_weak::u32::release_relaxed:
         wsr.scompare1     a8
         s32c1i            a4, a2, 0
         beq               a8, a4, 0f
-        movi.n            a9, 0
+        movi              a9, 0
 0:
         movi.n            a8, 0
         bne               a9, a8, 1f
@@ -2878,19 +2878,19 @@ asm_test::load::u16::relaxed:
 
 asm_test::load::u32::seqcst:
         entry             a1, 32
-        l32i.n            a2, a2, 0
+        l32i              a2, a2, 0
         memw
         retw.n
 
 asm_test::load::u32::acquire:
         entry             a1, 32
-        l32i.n            a2, a2, 0
+        l32i              a2, a2, 0
         memw
         retw.n
 
 asm_test::load::u32::relaxed:
         entry             a1, 32
-        l32i.n            a2, a2, 0
+        l32i              a2, a2, 0
         retw.n
 
 asm_test::swap::u8::acqrel:
@@ -2904,9 +2904,9 @@ asm_test::swap::u8::acqrel:
         movi.n            a11, -4
         and               a11, a2, a11
         memw
-        l32i.n            a2, a11, 0
+        l32i              a2, a11, 0
 0:
-        mov.n             a12, a2
+        or                a12, a2, a2
         wsr.scompare1     a12
         xor               a2, a12, a9
         and               a2, a2, a8
@@ -2929,9 +2929,9 @@ asm_test::swap::u8::seqcst:
         movi.n            a11, -4
         and               a11, a2, a11
         memw
-        l32i.n            a2, a11, 0
+        l32i              a2, a11, 0
 0:
-        mov.n             a12, a2
+        or                a12, a2, a2
         wsr.scompare1     a12
         xor               a2, a12, a9
         and               a2, a2, a8
@@ -2953,9 +2953,9 @@ asm_test::swap::u8::acquire:
         sll               a9, a9
         movi.n            a11, -4
         and               a11, a2, a11
-        l32i.n            a2, a11, 0
+        l32i              a2, a11, 0
 0:
-        mov.n             a12, a2
+        or                a12, a2, a2
         wsr.scompare1     a12
         xor               a2, a12, a9
         and               a2, a2, a8
@@ -2977,9 +2977,9 @@ asm_test::swap::u8::relaxed:
         sll               a9, a9
         movi.n            a11, -4
         and               a11, a2, a11
-        l32i.n            a2, a11, 0
+        l32i              a2, a11, 0
 0:
-        mov.n             a12, a2
+        or                a12, a2, a2
         wsr.scompare1     a12
         xor               a2, a12, a9
         and               a2, a2, a8
@@ -3001,9 +3001,9 @@ asm_test::swap::u8::release:
         movi.n            a11, -4
         and               a11, a2, a11
         memw
-        l32i.n            a2, a11, 0
+        l32i              a2, a11, 0
 0:
-        mov.n             a12, a2
+        or                a12, a2, a2
         wsr.scompare1     a12
         xor               a2, a12, a9
         and               a2, a2, a8
@@ -3030,9 +3030,9 @@ asm_test::swap::u16::acqrel:
         movi.n            a11, -4
         and               a11, a2, a11
         memw
-        l32i.n            a2, a11, 0
+        l32i              a2, a11, 0
 1:
-        mov.n             a12, a2
+        or                a12, a2, a2
         wsr.scompare1     a12
         xor               a2, a12, a9
         and               a2, a2, a8
@@ -3060,9 +3060,9 @@ asm_test::swap::u16::seqcst:
         movi.n            a11, -4
         and               a11, a2, a11
         memw
-        l32i.n            a2, a11, 0
+        l32i              a2, a11, 0
 1:
-        mov.n             a12, a2
+        or                a12, a2, a2
         wsr.scompare1     a12
         xor               a2, a12, a9
         and               a2, a2, a8
@@ -3089,9 +3089,9 @@ asm_test::swap::u16::acquire:
         sll               a9, a9
         movi.n            a11, -4
         and               a11, a2, a11
-        l32i.n            a2, a11, 0
+        l32i              a2, a11, 0
 1:
-        mov.n             a12, a2
+        or                a12, a2, a2
         wsr.scompare1     a12
         xor               a2, a12, a9
         and               a2, a2, a8
@@ -3118,9 +3118,9 @@ asm_test::swap::u16::relaxed:
         sll               a9, a9
         movi.n            a11, -4
         and               a11, a2, a11
-        l32i.n            a2, a11, 0
+        l32i              a2, a11, 0
 1:
-        mov.n             a12, a2
+        or                a12, a2, a2
         wsr.scompare1     a12
         xor               a2, a12, a9
         and               a2, a2, a8
@@ -3147,9 +3147,9 @@ asm_test::swap::u16::release:
         movi.n            a11, -4
         and               a11, a2, a11
         memw
-        l32i.n            a2, a11, 0
+        l32i              a2, a11, 0
 1:
-        mov.n             a12, a2
+        or                a12, a2, a2
         wsr.scompare1     a12
         xor               a2, a12, a9
         and               a2, a2, a8
@@ -3163,11 +3163,11 @@ asm_test::swap::u16::release:
 asm_test::swap::u32::acqrel:
         entry             a1, 32
         memw
-        l32i.n            a8, a2, 0
+        l32i              a8, a2, 0
 0:
-        mov.n             a9, a8
+        or                a9, a8, a8
         wsr.scompare1     a9
-        mov.n             a8, a3
+        or                a8, a3, a3
         s32c1i            a8, a2, 0
         bne               a9, a8, 0b
         memw
@@ -3177,11 +3177,11 @@ asm_test::swap::u32::acqrel:
 asm_test::swap::u32::seqcst:
         entry             a1, 32
         memw
-        l32i.n            a8, a2, 0
+        l32i              a8, a2, 0
 0:
-        mov.n             a9, a8
+        or                a9, a8, a8
         wsr.scompare1     a9
-        mov.n             a8, a3
+        or                a8, a3, a3
         s32c1i            a8, a2, 0
         bne               a9, a8, 0b
         memw
@@ -3190,11 +3190,11 @@ asm_test::swap::u32::seqcst:
 
 asm_test::swap::u32::acquire:
         entry             a1, 32
-        l32i.n            a8, a2, 0
+        l32i              a8, a2, 0
 0:
-        mov.n             a9, a8
+        or                a9, a8, a8
         wsr.scompare1     a9
-        mov.n             a8, a3
+        or                a8, a3, a3
         s32c1i            a8, a2, 0
         bne               a9, a8, 0b
         memw
@@ -3203,11 +3203,11 @@ asm_test::swap::u32::acquire:
 
 asm_test::swap::u32::relaxed:
         entry             a1, 32
-        l32i.n            a8, a2, 0
+        l32i              a8, a2, 0
 0:
-        mov.n             a9, a8
+        or                a9, a8, a8
         wsr.scompare1     a9
-        mov.n             a8, a3
+        or                a8, a3, a3
         s32c1i            a8, a2, 0
         bne               a9, a8, 0b
         mov.n             a2, a8
@@ -3216,11 +3216,11 @@ asm_test::swap::u32::relaxed:
 asm_test::swap::u32::release:
         entry             a1, 32
         memw
-        l32i.n            a8, a2, 0
+        l32i              a8, a2, 0
 0:
-        mov.n             a9, a8
+        or                a9, a8, a8
         wsr.scompare1     a9
-        mov.n             a8, a3
+        or                a8, a3, a3
         s32c1i            a8, a2, 0
         bne               a9, a8, 0b
         mov.n             a2, a8
@@ -3265,17 +3265,17 @@ asm_test::store::u16::release:
 asm_test::store::u32::seqcst:
         entry             a1, 32
         memw
-        s32i.n            a3, a2, 0
+        s32i              a3, a2, 0
         memw
         retw.n
 
 asm_test::store::u32::relaxed:
         entry             a1, 32
-        s32i.n            a3, a2, 0
+        s32i              a3, a2, 0
         retw.n
 
 asm_test::store::u32::release:
         entry             a1, 32
         memw
-        s32i.n            a3, a2, 0
+        s32i              a3, a2, 0
         retw.n

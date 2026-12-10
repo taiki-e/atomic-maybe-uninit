@@ -552,33 +552,17 @@ pub mod compare_exchange_weak {
 // feature = "core"
 
 #[cfg(feature = "core")]
-#[cfg(not(target_arch = "xtensa"))]
 macro_rules! atomic_load {
     ($ptr:ident, $order:ident) => {
         core::intrinsics::atomic_load::<_, { AtomicOrdering::$order }, /* VOLATILE */ false>($ptr)
     };
 }
 #[cfg(feature = "core")]
-#[cfg(target_arch = "xtensa")] // xtensa toolchain is based on stable
-macro_rules! atomic_load {
-    ($ptr:ident, $order:ident) => {
-        core::intrinsics::atomic_load::<_, { AtomicOrdering::$order }>($ptr)
-    };
-}
-#[cfg(feature = "core")]
-#[cfg(not(target_arch = "xtensa"))]
 macro_rules! atomic_store {
     ($ptr:ident, $val:ident, $order:ident) => {
         core::intrinsics::atomic_store::<_, { AtomicOrdering::$order }, /* VOLATILE */ false>(
             $ptr, $val,
         )
-    };
-}
-#[cfg(feature = "core")]
-#[cfg(target_arch = "xtensa")] // xtensa toolchain is based on stable
-macro_rules! atomic_store {
-    ($ptr:ident, $val:ident, $order:ident) => {
-        core::intrinsics::atomic_store::<_, { AtomicOrdering::$order }>($ptr, $val)
     };
 }
 
