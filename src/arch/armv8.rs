@@ -56,11 +56,17 @@ macro_rules! atomic_rmw {
 // but Armv8-M Baseline doesn't support thumb2 instructions.
 cfg_sel!({
     #[cfg(any(
-        not(any(
-            target_feature = "thumb-mode",
-            atomic_maybe_uninit_target_feature = "thumb-mode",
-        )),
-        any(target_feature = "thumb2", atomic_maybe_uninit_target_feature = "thumb2"),
+        target_feature = "thumb2",
+        atomic_maybe_uninit_target_feature = "thumb2",
+        all(
+            not(any(
+                target_feature = "thumb-mode",
+                atomic_maybe_uninit_target_feature = "thumb-mode",
+            )),
+            // Pre-23 LLVM incorrectly inlining cfg(not(target_feature = "thumb-mode")) code
+            // in #[instruction_set(arm::t32)] and causing compile error: https://godbolt.org/z/q7x8va46h
+            atomic_maybe_uninit_llvm_23_or_later,
+        ),
     ))]
     {
         macro_rules! s {
@@ -80,7 +86,12 @@ cfg_sel!({
 });
 
 cfg_sel!({
-    #[cfg(any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"))]
+    #[cfg(all(
+        any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+        // Pre-23 LLVM incorrectly inlining cfg(target_feature = "thumb-mode") code
+        // in #[instruction_set(arm::a32)] and causing compile error: https://godbolt.org/z/q7x8va46h
+        atomic_maybe_uninit_llvm_23_or_later,
+    ))]
     {
         // CB{,N}Z is only supported on Thumb mode.
         // $r must be r[0-7] and cannot jump to the label at the back.

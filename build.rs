@@ -96,6 +96,9 @@ fn main() {
 
     if version_pass && version.llvm >= 20 {
         println!("cargo:rustc-cfg=atomic_maybe_uninit_llvm_20_or_later");
+        if version.llvm >= 23 {
+            println!("cargo:rustc-cfg=atomic_maybe_uninit_llvm_23_or_later");
+        }
     }
 
     match target_arch {
