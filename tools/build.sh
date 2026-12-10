@@ -376,7 +376,7 @@ build() {
             test_dir=tests/xtensa
             local cpu
             cpu=$(cut -d- -f2 <<<"${target}")
-            args+=(--features "esp-println/${cpu},esp-hal/${cpu}")
+            args+=(--features "esp-println/${cpu},esp-hal/${cpu},esp-bootloader-esp-idf/${cpu}")
             ;;
         esac
         if [[ -n "${test_dir}" ]]; then

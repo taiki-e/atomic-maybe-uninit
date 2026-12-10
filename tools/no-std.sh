@@ -332,7 +332,7 @@ run() {
       target_rustflags+=" -C link-arg=-Wl,-T${linker} -C link-arg=-nostartfiles"
       local cpu
       cpu=$(cut -d- -f2 <<<"${target}")
-      args+=(--features "esp-println/${cpu},esp-hal/${cpu}")
+      args+=(--features "esp-println/${cpu},esp-hal/${cpu},esp-bootloader-esp-idf/${cpu}")
       if [[ "${subcmd}" != "build" ]]; then
         setup_wokwi "${target}" "${test_dir}" "${cpu}"
       fi

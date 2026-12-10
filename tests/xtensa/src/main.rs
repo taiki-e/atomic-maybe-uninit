@@ -11,6 +11,8 @@ use core::{mem::MaybeUninit, sync::atomic::Ordering};
 use atomic_maybe_uninit::*;
 use esp_println::{print, println};
 
+esp_bootloader_esp_idf::esp_app_desc!();
+
 #[esp_hal::main]
 fn main() -> ! {
     test_atomic_all!();
