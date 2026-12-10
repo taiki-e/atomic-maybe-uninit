@@ -16,6 +16,7 @@ env:
   CARGO_INCREMENTAL: 0
   CARGO_NET_GIT_FETCH_WITH_CLI: true
   CARGO_NET_RETRY: 10
+  CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: allow
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
   RUST_TEST_THREADS: 1
@@ -34,19 +35,19 @@ concurrency:
 
 jobs:
   tidy:
-    uses: taiki-e/github-actions/.github/workflows/tidy.yml@6808e76c19fbe8a4a004d9b0d0e6fee429ed8f0a # 2026.12.1
+    uses: taiki-e/github-actions/.github/workflows/tidy.yml@9e77d7572c2db18432be076a61194ff369d781f4 # 2026.12.9
     permissions:
       security-events: write # for github/codeql-action/*
   codeql:
     needs: tidy
-    uses: taiki-e/github-actions/.github/workflows/codeql.yml@6808e76c19fbe8a4a004d9b0d0e6fee429ed8f0a # 2026.12.1
+    uses: taiki-e/github-actions/.github/workflows/codeql.yml@9e77d7572c2db18432be076a61194ff369d781f4 # 2026.12.9
     permissions:
       security-events: write # for github/codeql-action/*
     with:
       language: rust
   msrv:
     needs: tidy
-    uses: taiki-e/github-actions/.github/workflows/rust-msrv.yml@6808e76c19fbe8a4a004d9b0d0e6fee429ed8f0a # 2026.12.1
+    uses: taiki-e/github-actions/.github/workflows/rust-msrv.yml@9e77d7572c2db18432be076a61194ff369d781f4 # 2026.12.9
 
   prepare:
     needs: tidy
@@ -70,7 +71,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
-      - uses: taiki-e/github-actions/free-device-space@6808e76c19fbe8a4a004d9b0d0e6fee429ed8f0a # 2026.12.1
+      - uses: taiki-e/github-actions/free-device-space@9e77d7572c2db18432be076a61194ff369d781f4 # 2026.12.9
         if: startsWith(matrix.target, 'hexagon')
       - run: apt-get -o Acquire::Retries=10 -qq update && apt-get -o Acquire::Retries=10 -o Dpkg::Use-Pty=0 install -y --no-install-recommends gcc libc6-dev
         if: matrix.container != ''
@@ -840,7 +841,7 @@ jobs:
         with:
           target: ${{ matrix.target }}
           runner: valgrind
-      - uses: taiki-e/github-actions/setup-docker@6808e76c19fbe8a4a004d9b0d0e6fee429ed8f0a # 2026.12.1
+      - uses: taiki-e/github-actions/setup-docker@9e77d7572c2db18432be076a61194ff369d781f4 # 2026.12.9
         with:
           buildx: false
           qemu: ${{ matrix.arch }}
