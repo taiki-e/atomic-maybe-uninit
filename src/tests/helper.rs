@@ -307,11 +307,8 @@ macro_rules! __test_atomic {
     (swap, $ty:ident) => {
         #[test]
         fn swap() {
-            // TODO(riscv): wrong result (as of Valgrind 3.26)
             #[cfg(valgrind)]
-            if cfg!(target_arch = "arm") && mem::size_of::<$ty>() == 8 && !IMP_ARM_LINUX
-                || cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2
-            {
+            if cfg!(target_arch = "arm") && mem::size_of::<$ty>() == 8 && !IMP_ARM_LINUX {
                 return;
             }
             let a = AtomicMaybeUninit::<$ty>::new(MaybeUninit::new(5));
@@ -341,6 +338,15 @@ macro_rules! __test_atomic {
                         mark_defined(&v);
                     }
                     assert_eq!(a.swap(v, order).assume_init(), 10);
+                    // Valgrind's LL/SC fallback compares the entire word read by
+                    // the next swap, including the uninitialized value just stored.
+                    #[cfg(valgrind)]
+                    if cfg!(any(target_arch = "loongarch64", target_arch = "riscv64"))
+                        && mem::size_of::<$ty>() <= 2
+                        || cfg!(all(target_arch = "loongarch64", atomic_maybe_uninit_test_prefer_st_ll_sc_over_amswap))
+                    {
+                        mark_defined(&a);
+                    }
                     let _v = a.swap(MaybeUninit::new(15), order);
                     let a = AtomicMaybeUninit::<$ty>::new(MaybeUninit::uninit());
                     #[cfg(valgrind)]
@@ -349,6 +355,7 @@ macro_rules! __test_atomic {
                     }
                     #[cfg(valgrind)]
                     if cfg!(target_arch = "arm") && IMP_ARM_LINUX
+                        || cfg!(all(target_arch = "loongarch64", atomic_maybe_uninit_test_prefer_st_ll_sc_over_amswap))
                         || cfg!(target_arch = "s390x") && mem::size_of::<$ty>() == 16
                     {
                         mark_defined(&a);
@@ -370,11 +377,8 @@ macro_rules! __test_atomic {
         }
         ::quickcheck::quickcheck! {
             fn quickcheck_swap(x: $ty, y: $ty) -> bool {
-                // TODO(riscv): wrong result (as of Valgrind 3.26)
                 #[cfg(valgrind)]
-                if cfg!(target_arch = "arm") && mem::size_of::<$ty>() == 8 && !IMP_ARM_LINUX
-                    || cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2
-                {
+                if cfg!(target_arch = "arm") && mem::size_of::<$ty>() == 8 && !IMP_ARM_LINUX {
                     return true;
                 }
                 for base in [0, !0] {
@@ -407,11 +411,6 @@ macro_rules! __test_atomic {
         }
         #[test]
         fn stress_swap() {
-            // TODO(riscv): wrong result (as of Valgrind 3.26)
-            #[cfg(valgrind)]
-            if cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2 {
-                return;
-            }
             let mut rng = fastrand::Rng::new();
             let (iterations, threads) = stress_test_config(&mut rng);
             let data1 = &(0..threads)
@@ -487,11 +486,6 @@ macro_rules! __test_atomic {
     (cas, $ty:ident) => {
         #[test]
         fn compare_exchange() {
-            // TODO(riscv): wrong result (as of Valgrind 3.26)
-            #[cfg(valgrind)]
-            if cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2 {
-                return;
-            }
             let a = AtomicMaybeUninit::<$ty>::new(MaybeUninit::new(5));
             #[cfg(valgrind)]
             if IMP_EMU_SUB_WORD_CAS && mem::size_of::<$ty>() <= 2 {
@@ -594,7 +588,7 @@ macro_rules! __test_atomic {
                     assert_eq!(a.load(Ordering::Relaxed).assume_init(), 10);
                     let v = MaybeUninit::uninit();
                     #[cfg(valgrind)]
-                    if cfg!(target_arch = "arm") && mem::size_of::<$ty>() == 8
+                    if cfg!(target_arch = "arm")
                         || cfg!(target_arch = "aarch64") && cfg!(not(target_feature = "lse"))
                     {
                         mark_defined(&v);
@@ -611,11 +605,6 @@ macro_rules! __test_atomic {
         }
         #[test]
         fn compare_exchange_weak() {
-            // TODO(riscv): wrong result (as of Valgrind 3.26)
-            #[cfg(valgrind)]
-            if cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2 {
-                return;
-            }
             let a = AtomicMaybeUninit::<$ty>::new(MaybeUninit::new(5));
             #[cfg(valgrind)]
             if IMP_EMU_SUB_WORD_CAS && mem::size_of::<$ty>() <= 2 {
@@ -703,11 +692,6 @@ macro_rules! __test_atomic {
         }
         #[test]
         fn try_update() {
-            // TODO(riscv): wrong result (as of Valgrind 3.26)
-            #[cfg(valgrind)]
-            if cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2 {
-                return;
-            }
             let a = AtomicMaybeUninit::<$ty>::new(MaybeUninit::new(7));
             #[cfg(valgrind)]
             if IMP_EMU_SUB_WORD_CAS && mem::size_of::<$ty>() <= 2 {
@@ -749,11 +733,6 @@ macro_rules! __test_atomic {
         }
         #[test]
         fn update() {
-            // TODO(riscv): wrong result (as of Valgrind 3.26)
-            #[cfg(valgrind)]
-            if cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2 {
-                return;
-            }
             let a = AtomicMaybeUninit::<$ty>::new(MaybeUninit::new(7));
             #[cfg(valgrind)]
             if IMP_EMU_SUB_WORD_CAS && mem::size_of::<$ty>() <= 2 {
@@ -789,11 +768,6 @@ macro_rules! __test_atomic {
         }
         ::quickcheck::quickcheck! {
             fn quickcheck_compare_exchange(x: $ty, y: $ty) -> bool {
-                // TODO(riscv): wrong result (as of Valgrind 3.26)
-                #[cfg(valgrind)]
-                if cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2 {
-                    return true;
-                }
                 let mut rng = fastrand::Rng::new();
                 let z = loop {
                     let z = rng.$ty(..);
@@ -834,7 +808,7 @@ macro_rules! __test_atomic {
                                 assert_eq!(a.load(Ordering::Relaxed).assume_init(), y);
                                 let v = MaybeUninit::uninit();
                                 #[cfg(valgrind)]
-                                if cfg!(target_arch = "arm") && mem::size_of::<$ty>() == 8
+                                if cfg!(target_arch = "arm")
                                     || cfg!(target_arch = "aarch64") && cfg!(not(target_feature = "lse"))
                                 {
                                     mark_defined(&v);
@@ -859,11 +833,6 @@ macro_rules! __test_atomic {
                 true
             }
             fn quickcheck_try_update(x: $ty, y: $ty) -> bool {
-                // TODO(riscv): wrong result (as of Valgrind 3.26)
-                #[cfg(valgrind)]
-                if cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2 {
-                    return true;
-                }
                 let mut rng = fastrand::Rng::new();
                 let z = loop {
                     let z = rng.$ty(..);
@@ -910,11 +879,6 @@ macro_rules! __test_atomic {
                 true
             }
             fn quickcheck_update(x: $ty, y: $ty) -> bool {
-                // TODO(riscv): wrong result (as of Valgrind 3.26)
-                #[cfg(valgrind)]
-                if cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2 {
-                    return true;
-                }
                 let mut rng = fastrand::Rng::new();
                 let z = loop {
                     let z = rng.$ty(..);
@@ -950,11 +914,6 @@ macro_rules! __test_atomic {
         }
         #[test]
         fn stress_compare_exchange() {
-            // TODO(riscv): wrong result (as of Valgrind 3.26)
-            #[cfg(valgrind)]
-            if cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2 {
-                return;
-            }
             let mut rng = fastrand::Rng::new();
             let (iterations, threads) = stress_test_config(&mut rng);
             let data1 = &(0..threads)
@@ -1033,11 +992,6 @@ macro_rules! __test_atomic {
         }
         #[test]
         fn stress_update() {
-            // TODO(riscv): wrong result (as of Valgrind 3.26)
-            #[cfg(valgrind)]
-            if cfg!(target_arch = "riscv64") && mem::size_of::<$ty>() <= 2 {
-                return;
-            }
             let mut rng = fastrand::Rng::new();
             let (iterations, threads) = stress_test_config(&mut rng);
             let data1 = &(0..threads)
@@ -1250,7 +1204,9 @@ pub(crate) const IMP_ARM_LINUX: bool = cfg!(all(
 ));
 // true if the current implementation implements sub-word atomics using word-size CAS.
 #[cfg(valgrind)]
-pub(crate) const IMP_EMU_SUB_WORD_CAS: bool = cfg!(target_arch = "s390x") || IMP_ARM_LINUX;
+pub(crate) const IMP_EMU_SUB_WORD_CAS: bool =
+    cfg!(any(target_arch = "loongarch64", target_arch = "riscv64", target_arch = "s390x"))
+        || IMP_ARM_LINUX;
 
 #[cfg(valgrind)]
 pub(crate) use test_helper::valgrind::{
@@ -1324,15 +1280,17 @@ impl<T: raw::AtomicLoad + PartialEq + core::fmt::Debug> Array<T> {
         {
             mark_no_access(&self.arr.0);
             if size_of::<T>() <= 2 {
-                if IMP_ARM_LINUX || cfg!(target_arch = "s390x") {
+                if IMP_EMU_SUB_WORD_CAS {
                     mark_aligned_defined(&self.arr.0[self.idx]);
-                } else if cfg!(all(
-                    target_arch = "powerpc64",
-                    not(any(
-                        target_feature = "partword-atomics",
-                        atomic_maybe_uninit_target_feature = "partword-atomics",
-                    )),
-                )) {
+                } else if cfg!(target_arch = "mips64")
+                    || cfg!(all(
+                        target_arch = "powerpc64",
+                        not(any(
+                            target_feature = "partword-atomics",
+                            atomic_maybe_uninit_target_feature = "partword-atomics",
+                        )),
+                    ))
+                {
                     mark_aligned_undefined(&self.arr.0[self.idx]);
                 }
             }
@@ -1450,11 +1408,6 @@ pub(crate) fn acquire_release1<T: Send + Sync>(
 ) {
     let n: usize = if cfg!(any(qemu, valgrind)) { 5_000 } else { 50_000 };
 
-    // TODO(riscv): wrong result (as of Valgrind 3.26)
-    #[cfg(valgrind)]
-    if cfg!(target_arch = "riscv64") && max <= u16::MAX as isize && do_rmw {
-        return;
-    }
     let mut start: isize = 0;
     #[allow(clippy::cast_possible_wrap)]
     let mut end: isize = n as isize;
@@ -1519,11 +1472,6 @@ pub(crate) fn seqcst1<T: Send + Sync>(
         50_000
     };
 
-    // TODO(riscv): wrong result (as of Valgrind 3.26)
-    #[cfg(valgrind)]
-    if cfg!(target_arch = "riscv64") && max <= u16::MAX as isize && do_rmw {
-        return;
-    }
     let a = &new(0);
     #[cfg(valgrind)]
     if IMP_EMU_SUB_WORD_CAS && max <= u16::MAX as isize && do_rmw {

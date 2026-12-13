@@ -112,6 +112,7 @@ LLDP
 LLWP
 LLWPE
 lmul
+loong
 lowbytefirst
 lqarx
 lrcpc
