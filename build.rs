@@ -579,14 +579,31 @@ fn main() {
             let mut partword_quadword_atomics = false;
             let mut msync = false;
             // Note that `-C target-cpu=native` is currently ignored.
-            if let Some(mut cpu) = rustflags.target_cpu {
-                // In the recent LLVM, "future" is based on pwr11 features,
-                // https://github.com/llvm/llvm-project/blob/llvmorg-23.1.0-rc1/llvm/lib/Target/PowerPC/PPC.td#L571
-                // but on the minimum external LLVM version of the oldest rustc version which we can use asm_experimental_arch
-                // on this target (see matrix.sh), "future" is based on pwr10 features.
-                // https://github.com/llvm/llvm-project/blob/llvmorg-12.0.0/llvm/lib/Target/PowerPC/PPC.td#L370
-                if cpu == "future" {
-                    cpu = "pwr10";
+            let mut cpu = rustflags.target_cpu;
+            if cpu.is_none() {
+                if target_arch == "powerpc64"
+                    && env::var("CARGO_CFG_TARGET_ENDIAN").expect("CARGO_CFG_TARGET_ENDIAN not set")
+                        == "little"
+                {
+                    cpu = Some("ppc64le");
+                }
+                if target_os == "aix" {
+                    // https://github.com/rust-lang/rust/blob/1.100.0/compiler/rustc_target/src/spec/base/aix.rs#L18
+                    cpu = Some("pwr7");
+                }
+            }
+            if let Some(mut cpu) = cpu {
+                match cpu {
+                    // In the recent LLVM, "future" is based on pwr11 features,
+                    // https://github.com/llvm/llvm-project/blob/llvmorg-23.1.0-rc1/llvm/lib/Target/PowerPC/PPC.td#L571
+                    // but on the minimum external LLVM version of the oldest rustc version which we can use asm_experimental_arch
+                    // on this target (see matrix.sh), "future" is based on pwr10 features.
+                    // https://github.com/llvm/llvm-project/blob/llvmorg-12.0.0/llvm/lib/Target/PowerPC/PPC.td#L370
+                    "future" => cpu = "pwr10",
+                    // powerpc64le is pwr8 by default https://github.com/llvm/llvm-project/blob/llvmorg-23.1.0-rc3/llvm/lib/Target/PowerPC/PPC.td#L804
+                    // See also https://github.com/rust-lang/rust/issues/59932
+                    "ppc64le" => cpu = "pwr8",
+                    _ => {}
                 }
                 // https://github.com/llvm/llvm-project/blob/llvmorg-23.1.0-rc3/llvm/lib/Target/PowerPC/PPC.td#L666
                 if let Some(mut cpu_version) = cpu.strip_prefix("pwr") {
@@ -604,20 +621,8 @@ fn main() {
                     if generated::POWERPC_MSYNC_CPU.contains(&cpu) {
                         msync = true;
                     }
-                    if cpu == "ppc64le" {
-                        fence_keeps_reservation = true;
-                    }
                 }
             } else {
-                // powerpc64le is pwr8 by default https://github.com/llvm/llvm-project/blob/llvmorg-23.1.0-rc3/llvm/lib/Target/PowerPC/PPC.td#L804
-                // See also https://github.com/rust-lang/rust/issues/59932
-                let ppc64le = target_arch == "powerpc64"
-                    && env::var("CARGO_CFG_TARGET_ENDIAN")
-                        .expect("CARGO_CFG_TARGET_ENDIAN not set")
-                        == "little";
-                partword_quadword_atomics = ppc64le;
-                // https://github.com/rust-lang/rust/blob/1.100.0/compiler/rustc_target/src/spec/base/aix.rs#L18
-                fence_keeps_reservation = ppc64le || target_os == "aix";
                 msync = target_arch == "powerpc"
                     && (target.ends_with("spe")
                         || env::var("CARGO_CFG_TARGET_ABI")
