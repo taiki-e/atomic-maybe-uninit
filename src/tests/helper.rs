@@ -1364,11 +1364,6 @@ macro_rules! __stress_seqcst {
                 clippy::cast_possible_truncation,
             )]
             fn [<seqcst1 _ $read _ $load_order:lower _ $write _ $store_order:lower>]() {
-                if cfg!(all(qemu, target_arch = "csky")) {
-                    // TODO(csky): C-SKY QEMU has a bug that treats SYNC as a no-op:
-                    // https://github.com/XUANTIE-RV/qemu/blob/xuantie-qemu-9.0/target/csky/translate_v2.c#L3069-L3071
-                    return;
-                }
                 __call_stress_test_fn!(
                     seqcst1, $ty, $read, $write, $load_order, $store_order);
             }
