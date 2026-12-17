@@ -577,7 +577,13 @@ fn main() {
         "powerpc" | "powerpc64" => {
             let mut fence_keeps_reservation = false;
             let mut partword_quadword_atomics = false;
-            let mut msync = false;
+            // https://github.com/rust-lang/rust/blob/1.100.0/compiler/rustc_target/src/spec/targets/powerpc_unknown_linux_gnuspe.rs#L29
+            let mut msync = target_arch == "powerpc"
+                && (target.ends_with("spe")
+                    || env::var("CARGO_CFG_TARGET_ABI")
+                        .unwrap_or_default()
+                        .split(',')
+                        .any(|abi| abi == "spe"));
             // Note that `-C target-cpu=native` is currently ignored.
             let mut cpu = rustflags.target_cpu;
             if cpu.is_none() {
@@ -622,13 +628,6 @@ fn main() {
                         msync = true;
                     }
                 }
-            } else {
-                msync = target_arch == "powerpc"
-                    && (target.ends_with("spe")
-                        || env::var("CARGO_CFG_TARGET_ABI")
-                            .unwrap_or_default()
-                            .split(',')
-                            .any(|abi| abi == "spe"));
             }
             // power8 features: https://github.com/llvm/llvm-project/blob/llvmorg-23.1.0-rc3/llvm/lib/Target/PowerPC/PPC.td#L498
             let mut partword_atomics = partword_quadword_atomics;
