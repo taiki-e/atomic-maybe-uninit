@@ -382,7 +382,8 @@ impl AtomicSwap for u16 {
                 val = in(reg_pair) val,
                 out = out(reg_pair) out,
                 sreg = out(reg) _,
-                in("Z") dst,
+                // inout is needed because LLVM can assign the same register for in when values are the same.
+                inout("Z") dst => _,
                 options(nostack, preserves_flags),
             );
         }
