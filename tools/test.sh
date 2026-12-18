@@ -256,7 +256,8 @@ case "${cmd}" in
     # https://github.com/taiki-e/setup-cross-toolchain-action#valgrind-runner
     valgrind_version='3.28.1'
     case "${target}" in
-      arm* | thumb*) arch=armhf ;;
+      arm*hf | thumb*hf) arch=armhf ;;
+      arm* | thumb*) arch=arm ;;
       loongarch64*)
         arch=loong64
         valgrind_version=3.27.0.GIT
@@ -266,7 +267,10 @@ case "${cmd}" in
           build_std=(-Z build-std)
         fi
         ;;
+      mipsel-*) arch=mipsle ;;
       mips64el-*) arch=mips64le ;;
+      powerpc-*) arch=ppc ;;
+      powerpc64-*) arch=ppc64 ;;
       powerpc64le-*) arch=ppc64le ;;
       riscv64*) arch=riscv64 ;;
       s390x*) arch=s390x ;;

@@ -46,20 +46,9 @@ use crate::raw::{AtomicLoad, AtomicStore};
 #[cfg(not(any(target_feature = "mclass", atomic_maybe_uninit_target_feature = "mclass")))]
 use crate::utils::MaybeUninit64;
 #[cfg(not(any(target_feature = "mclass", atomic_maybe_uninit_target_feature = "mclass")))]
-#[cfg(all(
-    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-))]
+#[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
 use crate::utils::Pair;
 
-#[cfg(any(
-    atomic_maybe_uninit_test_prefer_kuser_memory_barrier,
-    atomic_maybe_uninit_test_prefer_kuser_cmpxchg,
-))]
-#[cfg(not(any(target_os = "linux", target_os = "android")))]
-compile_error!(
-    "atomic_maybe_uninit_test_prefer_kuser_memory_barrier/atomic_maybe_uninit_test_prefer_kuser_cmpxchg can only be used on Linux/Android"
-);
 #[cfg(atomic_maybe_uninit_use_cp15_barrier)]
 #[cfg(not(all(
     any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
@@ -77,10 +66,7 @@ cfg_sel!({
 
         delegate_size!(delegate_all);
 
-        #[cfg(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        ))]
+        #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
         macro_rules! atomic_rmw {
             ($op:ident, $order:ident) => {
                 // op(asm, acquire, release)
@@ -94,10 +80,7 @@ cfg_sel!({
                 }
             };
         }
-        #[cfg(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        ))]
+        #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
         #[rustfmt::skip]
         macro_rules! atomic_cmpxchg {
             ($cmpxchg:ident, $cmpxchg_cond_release:ident, $success:ident, $failure:ident) => {{
@@ -118,10 +101,7 @@ cfg_sel!({
                 }
             }};
         }
-        #[cfg(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        ))]
+        #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
         #[rustfmt::skip]
         macro_rules! atomic_cmpxchg_weak {
             ($cmpxchg_weak:ident, $success:ident, $failure:ident) => {{
@@ -156,11 +136,7 @@ cfg_sel!({
             target_feature = "mclass",
             atomic_maybe_uninit_target_feature = "mclass",
         ),
-        not(any(
-            atomic_maybe_uninit_test_prefer_kuser_memory_barrier,
-            atomic_maybe_uninit_test_prefer_kuser_cmpxchg,
-            atomic_maybe_uninit_use_cp15_barrier,
-        )),
+        not(atomic_maybe_uninit_use_cp15_barrier),
     ))]
     {
         use core::arch::asm as asm_use_dmb;
@@ -198,10 +174,7 @@ cfg_sel!({
     {
         // https://github.com/torvalds/linux/blob/v6.19/Documentation/arch/arm/kernel_user_helpers.rst
         // __kuser_helper_version
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         const KUSER_HELPER_VERSION: usize = 0xFFFF0FFC;
         // __kuser_cmpxchg
         // https://github.com/torvalds/linux/blob/v2.6.12/arch/arm/kernel/entry-armv.S#L567-L660
@@ -214,15 +187,9 @@ cfg_sel!({
         //   (removed in kernel version 4.4: https://github.com/torvalds/linux/commit/db695c0509d6ec9046ee5e4c520a19fa17d9fce2)
         //   is enabled.
         // - inout: r0, in: r1, r2, lr, clobbered: r3, ip, flags
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         const KUSER_CMPXCHG: usize = 0xFFFF0FC0;
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         const _: () = assert!((KUSER_CMPXCHG - 32) == KUSER_MEMORY_BARRIER);
         // __kuser_memory_barrier
         // https://github.com/torvalds/linux/blob/v2.6.15/arch/arm/kernel/entry-armv.S#L614-L651
@@ -249,16 +216,10 @@ cfg_sel!({
         // - has SeqCst semantics (smp_dmb arm)
         // - push to the stack in all cases
         // - inout: r0, r1, lr, in: r2, clobbered: r3, flags
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         const KUSER_CMPXCHG64: usize = 0xFFFF0F60;
 
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         #[inline]
         fn kuser_helper_version() -> i32 {
             // SAFETY: core assumes that at least __kuser_memory_barrier (__kuser_helper_version >= 3) is
@@ -271,10 +232,7 @@ cfg_sel!({
         // TODO: Since Rust 1.64, the Linux kernel requirement for Rust when using std is 3.2+, so it
         // should be possible to convert this to debug_assert if the std feature is enabled on Rust 1.64+.
         // https://blog.rust-lang.org/2022/08/01/Increasing-glibc-kernel-requirements
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         #[inline]
         fn assert_has_kuser_cmpxchg64() {
             if kuser_helper_version() < 5 {
@@ -288,10 +246,7 @@ cfg_sel!({
 
         cfg_sel!({
             // blx requires Armv5t
-            #[cfg(all(
-                any(target_feature = "v5te", atomic_maybe_uninit_target_feature = "v5te"),
-                not(atomic_maybe_uninit_test_prefer_bx),
-            ))]
+            #[cfg(any(target_feature = "v5te", atomic_maybe_uninit_target_feature = "v5te"))]
             {
                 macro_rules! blx {
                     ($addr:tt) => {
@@ -351,10 +306,7 @@ cfg_sel!({
                 )
             };
         }
-        #[cfg(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        ))]
+        #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
         macro_rules! weak_release_fence {
             (before_ll, $release:expr) => {
                 $release
@@ -364,10 +316,7 @@ cfg_sel!({
             };
         }
 
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         cfg_sel!({
             #[cfg(any(
                 target_feature = "thumb2",
@@ -431,10 +380,7 @@ cfg_sel!({
             }
         });
 
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         #[inline(always)]
         fn lsl(mut val: MaybeUninit<u32>, shift: u32) -> MaybeUninit<u32> {
             // SAFETY: calling LSL{,S} is safe
@@ -449,10 +395,7 @@ cfg_sel!({
             }
             val
         }
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         #[inline(always)]
         fn lsr(mut val: MaybeUninit<u32>, shift: u32) -> MaybeUninit<u32> {
             // SAFETY: calling LSR{,S} is safe
@@ -651,10 +594,7 @@ macro_rules! atomic {
                 debug_assert_atomic_unsafe_precondition!(dst, $ty);
                 let mut out: MaybeUninit<Self>;
 
-                #[cfg(all(
-                    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-                    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-                ))]
+                #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
                 // SAFETY: the caller must uphold the safety contract.
                 unsafe {
                     macro_rules! swap {
@@ -678,10 +618,7 @@ macro_rules! atomic {
                     }
                     atomic_rmw!(swap, order);
                 }
-                #[cfg(not(all(
-                    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-                    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-                )))]
+                #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
                 // SAFETY: the caller must uphold the safety contract.
                 unsafe {
                     // __kuser_cmpxchg has SeqCst semantics.
@@ -740,10 +677,7 @@ macro_rules! atomic {
                 debug_assert_atomic_unsafe_precondition!(dst, $ty);
                 let mut out: MaybeUninit<Self>;
 
-                #[cfg(all(
-                    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-                    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-                ))]
+                #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
                 // SAFETY: the caller must uphold the safety contract.
                 unsafe {
                     let mut r: i32 = 1;
@@ -804,10 +738,7 @@ macro_rules! atomic {
                     // 0 if the store was successful, 1 if no store was performed
                     (out, r == 0)
                 }
-                #[cfg(not(all(
-                    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-                    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-                )))]
+                #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
                 // SAFETY: the caller must uphold the safety contract.
                 unsafe {
                     // __kuser_cmpxchg has SeqCst semantics.
@@ -850,10 +781,7 @@ macro_rules! atomic {
                     (out, r == 0)
                 }
             }
-            #[cfg(all(
-                any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-                not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-            ))]
+            #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
             #[cfg_attr(
                 all(
                     any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
@@ -924,10 +852,7 @@ macro_rules! atomic {
 macro_rules! atomic_sub_word {
     ($ty:ident, $suffix:tt) => {
         cfg_sel!({
-            #[cfg(all(
-                any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-                not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-            ))]
+            #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
             {
                 atomic!($ty, $suffix);
             }
@@ -1149,10 +1074,7 @@ impl AtomicLoad for u64 {
     unsafe fn atomic_load(src: *const MaybeUninit<Self>, order: Ordering) -> MaybeUninit<Self> {
         debug_assert_atomic_unsafe_precondition!(src, u64);
 
-        #[cfg(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        ))]
+        #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
         // SAFETY: the caller must uphold the safety contract.
         unsafe {
             let (out_lo, out_hi);
@@ -1178,10 +1100,7 @@ impl AtomicLoad for u64 {
             }
             MaybeUninit64 { pair: Pair { lo: out_lo, hi: out_hi } }.whole
         }
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         // SAFETY: the caller must uphold the safety contract.
         unsafe {
             assert_has_kuser_cmpxchg64();
@@ -1239,10 +1158,7 @@ impl AtomicStore for u64 {
     ) {
         debug_assert_atomic_unsafe_precondition!(dst, u64);
 
-        #[cfg(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        ))]
+        #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
         // SAFETY: the caller must uphold the safety contract.
         // Do not use atomic_swap because it needs extra registers to implement store.
         unsafe {
@@ -1276,10 +1192,7 @@ impl AtomicStore for u64 {
                 _ => crate::utils::unreachable_unchecked(),
             }
         }
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         // SAFETY: the caller must uphold the safety contract.
         unsafe {
             // __kuser_cmpxchg64 has SeqCst semantics.
@@ -1314,10 +1227,7 @@ impl AtomicSwap for u64 {
     ) -> MaybeUninit<Self> {
         debug_assert_atomic_unsafe_precondition!(dst, u64);
 
-        #[cfg(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        ))]
+        #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
         // SAFETY: the caller must uphold the safety contract.
         unsafe {
             let val = MaybeUninit64 { whole: val };
@@ -1349,10 +1259,7 @@ impl AtomicSwap for u64 {
             atomic_rmw!(swap, order);
             MaybeUninit64 { pair: Pair { lo: prev_lo, hi: prev_hi } }.whole
         }
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         // SAFETY: the caller must uphold the safety contract.
         unsafe {
             assert_has_kuser_cmpxchg64();
@@ -1414,10 +1321,7 @@ impl AtomicCompareExchange for u64 {
         debug_assert_atomic_unsafe_precondition!(dst, u64);
         let old = MaybeUninit64 { whole: old };
 
-        #[cfg(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        ))]
+        #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
         // SAFETY: the caller must uphold the safety contract.
         unsafe {
             let new = MaybeUninit64 { whole: new };
@@ -1503,10 +1407,7 @@ impl AtomicCompareExchange for u64 {
             // 0 if the store was successful, 1 if no store was performed
             (MaybeUninit64 { pair: Pair { lo: prev_lo, hi: prev_hi } }.whole, r == 0)
         }
-        #[cfg(not(all(
-            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-            not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-        )))]
+        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         // SAFETY: the caller must uphold the safety contract.
         unsafe {
             assert_has_kuser_cmpxchg64();
@@ -1624,10 +1525,7 @@ impl AtomicCompareExchange for u64 {
             (out, r == 0)
         }
     }
-    #[cfg(all(
-        any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-        not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-    ))]
+    #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
     #[cfg_attr(
         all(
             any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
@@ -1733,55 +1631,37 @@ macro_rules! cfg_has_atomic_32 {
 macro_rules! cfg_no_atomic_32 {
     ($($tt:tt)*) => {};
 }
-#[cfg(all(
-    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-))]
+#[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
 #[cfg(any(target_feature = "mclass", atomic_maybe_uninit_target_feature = "mclass"))]
 #[macro_export]
 macro_rules! cfg_has_atomic_64 {
     ($($tt:tt)*) => {};
 }
-#[cfg(all(
-    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-))]
+#[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
 #[cfg(any(target_feature = "mclass", atomic_maybe_uninit_target_feature = "mclass"))]
 #[macro_export]
 macro_rules! cfg_no_atomic_64 {
     ($($tt:tt)*) => { $($tt)* };
 }
-#[cfg(all(
-    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-))]
+#[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
 #[cfg(not(any(target_feature = "mclass", atomic_maybe_uninit_target_feature = "mclass")))]
 #[macro_export]
 macro_rules! cfg_has_atomic_64 {
     ($($tt:tt)*) => { $($tt)* };
 }
-#[cfg(all(
-    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-))]
+#[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
 #[cfg(not(any(target_feature = "mclass", atomic_maybe_uninit_target_feature = "mclass")))]
 #[macro_export]
 macro_rules! cfg_no_atomic_64 {
     ($($tt:tt)*) => {};
 }
-#[cfg(not(all(
-    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-)))]
+#[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
 // TODO: set has_atomic_64 to true (see TODO comment on assert_has_kuser_cmpxchg64)
 #[macro_export]
 macro_rules! cfg_has_atomic_64 {
     ($($tt:tt)*) => {};
 }
-#[cfg(not(all(
-    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-)))]
+#[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
 #[macro_export]
 macro_rules! cfg_no_atomic_64 {
     ($($tt:tt)*) => { $($tt)* };
@@ -1827,10 +1707,7 @@ macro_rules! cfg_no_atomic_cas {
     ($($tt:tt)*) => { $($tt)* };
 }
 
-#[cfg(not(all(
-    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-    not(atomic_maybe_uninit_test_prefer_kuser_cmpxchg),
-)))]
+#[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
 #[cfg(test)]
 mod tests {
     #[test]

@@ -1188,14 +1188,11 @@ pub(crate) fn stress_test_config(rng: &mut fastrand::Rng) -> (usize, usize) {
     (iterations, threads)
 }
 
-// true if the current implementation is arch/arm_linux.rs.
+// true if the current implementation uses __kuser_cmpxchg.
 pub(crate) const IMP_ARM_LINUX: bool = cfg!(all(
     target_arch = "arm",
     any(target_os = "linux", target_os = "android"),
-    any(
-        not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")),
-        atomic_maybe_uninit_test_prefer_kuser_cmpxchg,
-    ),
+    not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")),
     not(any(
         target_feature = "v8",
         target_feature = "acquire-release",
@@ -1282,15 +1279,19 @@ impl<T: raw::AtomicLoad + PartialEq + core::fmt::Debug> Array<T> {
             if size_of::<T>() <= 2 {
                 if IMP_EMU_SUB_WORD_CAS {
                     mark_aligned_defined(&self.arr.0[self.idx]);
-                } else if cfg!(target_arch = "mips64")
-                    || cfg!(all(
-                        target_arch = "powerpc64",
+                } else if cfg!(any(
+                    target_arch = "mips",
+                    target_arch = "mips32r6",
+                    target_arch = "mips64",
+                    target_arch = "mips64r6",
+                    all(
+                        any(target_arch = "powerpc", target_arch = "powerpc64"),
                         not(any(
                             target_feature = "partword-atomics",
                             atomic_maybe_uninit_target_feature = "partword-atomics",
                         )),
-                    ))
-                {
+                    ),
+                )) {
                     mark_aligned_undefined(&self.arr.0[self.idx]);
                 }
             }

@@ -102,6 +102,7 @@ mfcr
 mfence
 mgba
 microbit
+mipsle
 mmap
 movi
 movlps
