@@ -9,14 +9,13 @@ asm_test::compare_exchange::u8::acqrel_seqcst:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -48,14 +47,13 @@ asm_test::compare_exchange::u8::seqcst_seqcst:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -87,14 +85,13 @@ asm_test::compare_exchange::u8::acqrel_acquire:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -126,14 +123,13 @@ asm_test::compare_exchange::u8::acqrel_relaxed:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -165,14 +161,13 @@ asm_test::compare_exchange::u8::acquire_seqcst:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -204,14 +199,13 @@ asm_test::compare_exchange::u8::relaxed_seqcst:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -243,14 +237,13 @@ asm_test::compare_exchange::u8::release_seqcst:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -282,14 +275,13 @@ asm_test::compare_exchange::u8::seqcst_acquire:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -321,14 +313,13 @@ asm_test::compare_exchange::u8::seqcst_relaxed:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -360,14 +351,13 @@ asm_test::compare_exchange::u8::acquire_acquire:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -399,14 +389,13 @@ asm_test::compare_exchange::u8::acquire_relaxed:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -438,14 +427,13 @@ asm_test::compare_exchange::u8::relaxed_acquire:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -477,14 +465,13 @@ asm_test::compare_exchange::u8::relaxed_relaxed:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -516,14 +503,13 @@ asm_test::compare_exchange::u8::release_acquire:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -555,14 +541,13 @@ asm_test::compare_exchange::u8::release_relaxed:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -586,7 +571,7 @@ asm_test::compare_exchange::u8::release_relaxed:
 asm_test::compare_exchange::u16::acqrel_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -601,8 +586,7 @@ asm_test::compare_exchange::u16::acqrel_seqcst:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -626,7 +610,7 @@ asm_test::compare_exchange::u16::acqrel_seqcst:
 asm_test::compare_exchange::u16::seqcst_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -641,8 +625,7 @@ asm_test::compare_exchange::u16::seqcst_seqcst:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -666,7 +649,7 @@ asm_test::compare_exchange::u16::seqcst_seqcst:
 asm_test::compare_exchange::u16::acqrel_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -681,8 +664,7 @@ asm_test::compare_exchange::u16::acqrel_acquire:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -706,7 +688,7 @@ asm_test::compare_exchange::u16::acqrel_acquire:
 asm_test::compare_exchange::u16::acqrel_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -721,8 +703,7 @@ asm_test::compare_exchange::u16::acqrel_relaxed:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -746,7 +727,7 @@ asm_test::compare_exchange::u16::acqrel_relaxed:
 asm_test::compare_exchange::u16::acquire_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -761,8 +742,7 @@ asm_test::compare_exchange::u16::acquire_seqcst:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -786,7 +766,7 @@ asm_test::compare_exchange::u16::acquire_seqcst:
 asm_test::compare_exchange::u16::relaxed_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -801,8 +781,7 @@ asm_test::compare_exchange::u16::relaxed_seqcst:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -826,7 +805,7 @@ asm_test::compare_exchange::u16::relaxed_seqcst:
 asm_test::compare_exchange::u16::release_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -841,8 +820,7 @@ asm_test::compare_exchange::u16::release_seqcst:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -866,7 +844,7 @@ asm_test::compare_exchange::u16::release_seqcst:
 asm_test::compare_exchange::u16::seqcst_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -881,8 +859,7 @@ asm_test::compare_exchange::u16::seqcst_acquire:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -906,7 +883,7 @@ asm_test::compare_exchange::u16::seqcst_acquire:
 asm_test::compare_exchange::u16::seqcst_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -921,8 +898,7 @@ asm_test::compare_exchange::u16::seqcst_relaxed:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -946,7 +922,7 @@ asm_test::compare_exchange::u16::seqcst_relaxed:
 asm_test::compare_exchange::u16::acquire_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -961,8 +937,7 @@ asm_test::compare_exchange::u16::acquire_acquire:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -986,7 +961,7 @@ asm_test::compare_exchange::u16::acquire_acquire:
 asm_test::compare_exchange::u16::acquire_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -1001,8 +976,7 @@ asm_test::compare_exchange::u16::acquire_relaxed:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -1026,7 +1000,7 @@ asm_test::compare_exchange::u16::acquire_relaxed:
 asm_test::compare_exchange::u16::relaxed_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -1041,8 +1015,7 @@ asm_test::compare_exchange::u16::relaxed_acquire:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -1066,7 +1039,7 @@ asm_test::compare_exchange::u16::relaxed_acquire:
 asm_test::compare_exchange::u16::relaxed_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -1081,8 +1054,7 @@ asm_test::compare_exchange::u16::relaxed_relaxed:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -1106,7 +1078,7 @@ asm_test::compare_exchange::u16::relaxed_relaxed:
 asm_test::compare_exchange::u16::release_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -1121,8 +1093,7 @@ asm_test::compare_exchange::u16::release_acquire:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -1146,7 +1117,7 @@ asm_test::compare_exchange::u16::release_acquire:
 asm_test::compare_exchange::u16::release_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -1161,8 +1132,7 @@ asm_test::compare_exchange::u16::release_relaxed:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2379,14 +2349,13 @@ asm_test::compare_exchange_weak::u8::acqrel_seqcst:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2418,14 +2387,13 @@ asm_test::compare_exchange_weak::u8::seqcst_seqcst:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2457,14 +2425,13 @@ asm_test::compare_exchange_weak::u8::acqrel_acquire:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2496,14 +2463,13 @@ asm_test::compare_exchange_weak::u8::acqrel_relaxed:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2535,14 +2501,13 @@ asm_test::compare_exchange_weak::u8::acquire_seqcst:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2574,14 +2539,13 @@ asm_test::compare_exchange_weak::u8::relaxed_seqcst:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2613,14 +2577,13 @@ asm_test::compare_exchange_weak::u8::release_seqcst:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2652,14 +2615,13 @@ asm_test::compare_exchange_weak::u8::seqcst_acquire:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2691,14 +2653,13 @@ asm_test::compare_exchange_weak::u8::seqcst_relaxed:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2730,14 +2691,13 @@ asm_test::compare_exchange_weak::u8::acquire_acquire:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2769,14 +2729,13 @@ asm_test::compare_exchange_weak::u8::acquire_relaxed:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2808,14 +2767,13 @@ asm_test::compare_exchange_weak::u8::relaxed_acquire:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2847,14 +2805,13 @@ asm_test::compare_exchange_weak::u8::relaxed_relaxed:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2886,14 +2843,13 @@ asm_test::compare_exchange_weak::u8::release_acquire:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2925,14 +2881,13 @@ asm_test::compare_exchange_weak::u8::release_relaxed:
         lsl               r7, r7, r5
         bic               r2, r0, #3
         lsl               r8, r1, r5
-        ldr               r9, [pc, #0x50]         @ 3f
+        ldr               r9, [pc, #0x4c]         @ 3f
 0:
         ldr               r0, [r2]
         and               r4, r0, r8
         cmp               r4, r6
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2956,7 +2911,7 @@ asm_test::compare_exchange_weak::u8::release_relaxed:
 asm_test::compare_exchange_weak::u16::acqrel_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -2971,8 +2926,7 @@ asm_test::compare_exchange_weak::u16::acqrel_seqcst:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -2996,7 +2950,7 @@ asm_test::compare_exchange_weak::u16::acqrel_seqcst:
 asm_test::compare_exchange_weak::u16::seqcst_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3011,8 +2965,7 @@ asm_test::compare_exchange_weak::u16::seqcst_seqcst:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3036,7 +2989,7 @@ asm_test::compare_exchange_weak::u16::seqcst_seqcst:
 asm_test::compare_exchange_weak::u16::acqrel_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3051,8 +3004,7 @@ asm_test::compare_exchange_weak::u16::acqrel_acquire:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3076,7 +3028,7 @@ asm_test::compare_exchange_weak::u16::acqrel_acquire:
 asm_test::compare_exchange_weak::u16::acqrel_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3091,8 +3043,7 @@ asm_test::compare_exchange_weak::u16::acqrel_relaxed:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3116,7 +3067,7 @@ asm_test::compare_exchange_weak::u16::acqrel_relaxed:
 asm_test::compare_exchange_weak::u16::acquire_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3131,8 +3082,7 @@ asm_test::compare_exchange_weak::u16::acquire_seqcst:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3156,7 +3106,7 @@ asm_test::compare_exchange_weak::u16::acquire_seqcst:
 asm_test::compare_exchange_weak::u16::relaxed_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3171,8 +3121,7 @@ asm_test::compare_exchange_weak::u16::relaxed_seqcst:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3196,7 +3145,7 @@ asm_test::compare_exchange_weak::u16::relaxed_seqcst:
 asm_test::compare_exchange_weak::u16::release_seqcst:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3211,8 +3160,7 @@ asm_test::compare_exchange_weak::u16::release_seqcst:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3236,7 +3184,7 @@ asm_test::compare_exchange_weak::u16::release_seqcst:
 asm_test::compare_exchange_weak::u16::seqcst_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3251,8 +3199,7 @@ asm_test::compare_exchange_weak::u16::seqcst_acquire:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3276,7 +3223,7 @@ asm_test::compare_exchange_weak::u16::seqcst_acquire:
 asm_test::compare_exchange_weak::u16::seqcst_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3291,8 +3238,7 @@ asm_test::compare_exchange_weak::u16::seqcst_relaxed:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3316,7 +3262,7 @@ asm_test::compare_exchange_weak::u16::seqcst_relaxed:
 asm_test::compare_exchange_weak::u16::acquire_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3331,8 +3277,7 @@ asm_test::compare_exchange_weak::u16::acquire_acquire:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3356,7 +3301,7 @@ asm_test::compare_exchange_weak::u16::acquire_acquire:
 asm_test::compare_exchange_weak::u16::acquire_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3371,8 +3316,7 @@ asm_test::compare_exchange_weak::u16::acquire_relaxed:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3396,7 +3340,7 @@ asm_test::compare_exchange_weak::u16::acquire_relaxed:
 asm_test::compare_exchange_weak::u16::relaxed_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3411,8 +3355,7 @@ asm_test::compare_exchange_weak::u16::relaxed_acquire:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3436,7 +3379,7 @@ asm_test::compare_exchange_weak::u16::relaxed_acquire:
 asm_test::compare_exchange_weak::u16::relaxed_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3451,8 +3394,7 @@ asm_test::compare_exchange_weak::u16::relaxed_relaxed:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3476,7 +3418,7 @@ asm_test::compare_exchange_weak::u16::relaxed_relaxed:
 asm_test::compare_exchange_weak::u16::release_acquire:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3491,8 +3433,7 @@ asm_test::compare_exchange_weak::u16::release_acquire:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9
@@ -3516,7 +3457,7 @@ asm_test::compare_exchange_weak::u16::release_acquire:
 asm_test::compare_exchange_weak::u16::release_relaxed:
         push              {r4, r5, r6, r7, r8, r9, r11, lr}
         mov               r3, #255
-        ldr               r9, [pc, #0x74]         @ 3f
+        ldr               r9, [pc, #0x70]         @ 3f
         orr               r3, r3, #65280
         and               r5, r1, r3
         mov               r1, #24
@@ -3531,8 +3472,7 @@ asm_test::compare_exchange_weak::u16::release_relaxed:
         and               r4, r0, r8
         cmp               r4, r5
         bne               1f
-        mvn               r1, r8
-        and               r1, r1, r0
+        eor               r1, r0, r4
         orr               r1, r1, r7
         mov               lr, pc
         bx                r9

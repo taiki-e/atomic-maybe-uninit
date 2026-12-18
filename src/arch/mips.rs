@@ -452,9 +452,9 @@ macro_rules! atomic_sub_word {
                                     "bne {tmp}, {old}, 3f",        // if tmp != old {
                                       "li {tmp}, 0",               //   tmp = 0; jump 'cmp-fail } else { tmp = 0 }
                                     ".set pop",
-                                    "xor {tmp}, {out}, {new}",     // tmp = out ^ new
-                                    "and {tmp}, {tmp}, {mask}",    // tmp &= mask
-                                    "xor {tmp}, {tmp}, {out}",     // tmp ^= out
+                                    // old == out & mask
+                                    "xor {tmp}, {out}, {old}",     // tmp = out ^ old
+                                    "or {tmp}, {tmp}, {new}",      // tmp |= new
                                     "sc {tmp}, 0({dst})",          // atomic { if LL == dst { *dst = tmp; tmp = 1 } else { tmp = 0 }; LL = None }
                                     if_not_r6!("beqz {tmp}, 2b"),  // if tmp == 0 { jump 'retry }
                                     if_r6!("beqzc {tmp}, 2b"),     // if tmp == 0 { jump 'retry }

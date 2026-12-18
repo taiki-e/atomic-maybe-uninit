@@ -9,9 +9,8 @@ asm_test::compare_exchange::u8::acqrel_seqcst:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -33,9 +32,8 @@ asm_test::compare_exchange::u8::seqcst_seqcst:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -57,9 +55,8 @@ asm_test::compare_exchange::u8::acqrel_acquire:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -81,9 +78,8 @@ asm_test::compare_exchange::u8::acqrel_relaxed:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -105,9 +101,8 @@ asm_test::compare_exchange::u8::acquire_seqcst:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -129,9 +124,8 @@ asm_test::compare_exchange::u8::relaxed_seqcst:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -153,9 +147,8 @@ asm_test::compare_exchange::u8::release_seqcst:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -177,9 +170,8 @@ asm_test::compare_exchange::u8::seqcst_acquire:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -201,9 +193,8 @@ asm_test::compare_exchange::u8::seqcst_relaxed:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -225,9 +216,8 @@ asm_test::compare_exchange::u8::acquire_acquire:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -249,9 +239,8 @@ asm_test::compare_exchange::u8::acquire_relaxed:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -273,9 +262,8 @@ asm_test::compare_exchange::u8::relaxed_acquire:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -297,9 +285,8 @@ asm_test::compare_exchange::u8::relaxed_relaxed:
         lr.w              a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -321,9 +308,8 @@ asm_test::compare_exchange::u8::release_acquire:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -345,9 +331,8 @@ asm_test::compare_exchange::u8::release_relaxed:
         lr.w              a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -370,9 +355,8 @@ asm_test::compare_exchange::u16::acqrel_seqcst:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -395,9 +379,8 @@ asm_test::compare_exchange::u16::seqcst_seqcst:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -420,9 +403,8 @@ asm_test::compare_exchange::u16::acqrel_acquire:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -445,9 +427,8 @@ asm_test::compare_exchange::u16::acqrel_relaxed:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -470,9 +451,8 @@ asm_test::compare_exchange::u16::acquire_seqcst:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -495,9 +475,8 @@ asm_test::compare_exchange::u16::relaxed_seqcst:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -520,9 +499,8 @@ asm_test::compare_exchange::u16::release_seqcst:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -545,9 +523,8 @@ asm_test::compare_exchange::u16::seqcst_acquire:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -570,9 +547,8 @@ asm_test::compare_exchange::u16::seqcst_relaxed:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -595,9 +571,8 @@ asm_test::compare_exchange::u16::acquire_acquire:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -620,9 +595,8 @@ asm_test::compare_exchange::u16::acquire_relaxed:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -645,9 +619,8 @@ asm_test::compare_exchange::u16::relaxed_acquire:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -670,9 +643,8 @@ asm_test::compare_exchange::u16::relaxed_relaxed:
         lr.w              a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -695,9 +667,8 @@ asm_test::compare_exchange::u16::release_acquire:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -720,9 +691,8 @@ asm_test::compare_exchange::u16::release_relaxed:
         lr.w              a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -924,9 +894,8 @@ asm_test::compare_exchange_weak::u8::acqrel_seqcst:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -948,9 +917,8 @@ asm_test::compare_exchange_weak::u8::seqcst_seqcst:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -972,9 +940,8 @@ asm_test::compare_exchange_weak::u8::acqrel_acquire:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -996,9 +963,8 @@ asm_test::compare_exchange_weak::u8::acqrel_relaxed:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1020,9 +986,8 @@ asm_test::compare_exchange_weak::u8::acquire_seqcst:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1044,9 +1009,8 @@ asm_test::compare_exchange_weak::u8::relaxed_seqcst:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1068,9 +1032,8 @@ asm_test::compare_exchange_weak::u8::release_seqcst:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1092,9 +1055,8 @@ asm_test::compare_exchange_weak::u8::seqcst_acquire:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1116,9 +1078,8 @@ asm_test::compare_exchange_weak::u8::seqcst_relaxed:
         lr.w.aqrl         a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1140,9 +1101,8 @@ asm_test::compare_exchange_weak::u8::acquire_acquire:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1164,9 +1124,8 @@ asm_test::compare_exchange_weak::u8::acquire_relaxed:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1188,9 +1147,8 @@ asm_test::compare_exchange_weak::u8::relaxed_acquire:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1212,9 +1170,8 @@ asm_test::compare_exchange_weak::u8::relaxed_relaxed:
         lr.w              a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1236,9 +1193,8 @@ asm_test::compare_exchange_weak::u8::release_acquire:
         lr.w.aq           a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1260,9 +1216,8 @@ asm_test::compare_exchange_weak::u8::release_relaxed:
         lr.w              a0, (a5)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a5)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1285,9 +1240,8 @@ asm_test::compare_exchange_weak::u16::acqrel_seqcst:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1310,9 +1264,8 @@ asm_test::compare_exchange_weak::u16::seqcst_seqcst:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1335,9 +1288,8 @@ asm_test::compare_exchange_weak::u16::acqrel_acquire:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1360,9 +1312,8 @@ asm_test::compare_exchange_weak::u16::acqrel_relaxed:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1385,9 +1336,8 @@ asm_test::compare_exchange_weak::u16::acquire_seqcst:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1410,9 +1360,8 @@ asm_test::compare_exchange_weak::u16::relaxed_seqcst:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1435,9 +1384,8 @@ asm_test::compare_exchange_weak::u16::release_seqcst:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1460,9 +1408,8 @@ asm_test::compare_exchange_weak::u16::seqcst_acquire:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1485,9 +1432,8 @@ asm_test::compare_exchange_weak::u16::seqcst_relaxed:
         lr.w.aqrl         a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1510,9 +1456,8 @@ asm_test::compare_exchange_weak::u16::acquire_acquire:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1535,9 +1480,8 @@ asm_test::compare_exchange_weak::u16::acquire_relaxed:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1560,9 +1504,8 @@ asm_test::compare_exchange_weak::u16::relaxed_acquire:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1585,9 +1528,8 @@ asm_test::compare_exchange_weak::u16::relaxed_relaxed:
         lr.w              a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w              a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1610,9 +1552,8 @@ asm_test::compare_exchange_weak::u16::release_acquire:
         lr.w.aq           a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3
@@ -1635,9 +1576,8 @@ asm_test::compare_exchange_weak::u16::release_relaxed:
         lr.w              a0, (a4)
         and               a6, a0, a3
         bne               a6, a1, 1f
-        xor               a6, a0, a2
-        and               a6, a6, a3
         xor               a6, a6, a0
+        or                a6, a6, a2
         sc.w.rl           a6, a6, (a4)
         bnez              a6, 0b
         and               a6, a0, a3

@@ -1016,8 +1016,7 @@ macro_rules! atomic_sub_word {
                                     "and {out}, r0, {mask}",        // out = r0 & mask
                                     "cmp {out}, {old}",             // if out == old { Z = 1 } else { Z = 0 }
                                     "bne 3f",                       // if Z == 0 { jump 'cmp-fail }
-                                    "mvn r1, {mask}",               // r1 = !mask
-                                    "and r1, r0",                   // r1 &= r0
+                                    "eor r1, r0, {out}",            // r1 = r0 ^ out
                                     "orr r1, {new}",                // r1 |= new
                                     blx!("{kuser_cmpxchg}"),        // atomic { if *r2 == r0 { *r2 = r1; r0 = 0; C = 1 } else { r0 = nonzero; C = 0 } }
                                     "bcc 2b",                       // if C == 0 { jump 'retry }
@@ -1032,8 +1031,6 @@ macro_rules! atomic_sub_word {
                                 new = in(reg) lsl(crate::utils::extend32::$ty::zero(new), shift),
                                 out = out(reg) out,
                                 mask = in(reg) mask,
-                                // We cannot create inv_mask here because there are no available registers
-                                // inv_mask = in(reg) !mask,
                                 kuser_cmpxchg = in(reg) KUSER_CMPXCHG,
                                 out("r0") r, // old_val
                                 out("r1") _, // new_val
@@ -1068,8 +1065,8 @@ macro_rules! atomic_sub_word {
                                     "ands {out}, {mask}", // out &= mask
                                     "cmp {out}, {old}",   // if out == old { Z = 1 } else { Z = 0 }
                                     "bne 3f",             // if Z == 0 { jump 'cmp-fail }
-                                    "mvns r1, {mask}",    // r1 = !mask
-                                    "ands r1, r0",        // r1 &= r0
+                                    "movs r1, r0",        // r1 = r0
+                                    "eors r1, {out}",     // r1 ^= out
                                     "orrs r1, {new}",     // r1 |= new
                                     blx!("r3"),           // atomic { if *r2 == r0 { *r2 = r1; r0 = 0; C = 1 } else { r0 = nonzero; C = 0 } }
                                     "bcc 2b",             // if C == 0 { jump 'retry }
@@ -1085,8 +1082,6 @@ macro_rules! atomic_sub_word {
                                 new = in(reg) lsl(crate::utils::extend32::$ty::zero(new), shift),
                                 out = out(reg) out,
                                 mask = in(reg) mask,
-                                // We cannot create inv_mask here because there are no available registers
-                                // inv_mask = in(reg) !mask,
                                 // kuser_cmpxchg = in(reg) KUSER_CMPXCHG,
                                 out("r0") r, // old_val
                                 out("r1") _, // new_val

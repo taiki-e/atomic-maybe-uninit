@@ -353,9 +353,9 @@ macro_rules! atomic_sub_word {
                                     "bne {tmp}, {old}, 3f",     // if tmp != old { jump 'cmp-fail }
                                     n!("mov", "{tmp}, {out}"),  // tmp = out
                                     "wsr {tmp}, scompare1",     // scompare1 = tmp
-                                    "xor {out}, {tmp}, {new}",  // out = tmp ^ new
-                                    "and {out}, {out}, {mask}", // out &= mask
-                                    "xor {out}, {out}, {tmp}",  // out ^= tmp
+                                    // old == out & mask
+                                    "xor {out}, {out}, {old}",  // out ^= old
+                                    "or {out}, {out}, {new}",   // out |= new
                                     "s32c1i {out}, {dst}, 0",   // atomic { _x = *dst; if _x == scompare1 { *dst = out }; out = _x }
                                     "bne {tmp}, {out}, 2b",     // if tmp != out { jump 'retry }
                                     n!("movi", "{r}, 1"),       // r = 1

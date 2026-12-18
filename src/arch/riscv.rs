@@ -813,9 +813,8 @@ macro_rules! atomic_sub_word {
                                             concat!("lr.w", $acquire, " {out}, 0({dst})"),        // atomic { out = sign_extend(*dst); RS = dst }
                                             "and {tmp}, {out}, {mask}",                           // tmp = out & mask
                                             "bne {tmp}, {old}, 3f",                               // if tmp != old { jump 'cmp-fail }
-                                            "xor {tmp}, {out}, {new}",                            // tmp = out ^ new
-                                            "and {tmp}, {tmp}, {mask}",                           // tmp &= mask
                                             "xor {tmp}, {tmp}, {out}",                            // tmp ^= out
+                                            "or {tmp}, {tmp}, {new}",                             // tmp |= new
                                             concat!("sc.w", $release, " {tmp}, {tmp}, 0({dst})"), // atomic { if RS == dst { *dst = tmp; tmp = 0 } else { tmp = nonzero }; RS = None }
                                             "bnez {tmp}, 2b",                                     // if tmp != 0 { jump 'retry }
                                             "and {tmp}, {out}, {mask}",                           // tmp = out & mask
@@ -872,9 +871,8 @@ macro_rules! atomic_sub_word {
                                             "mv {out_tmp}, {out}",                                  // out_tmp = out
                                             "and {tmp}, {out}, {mask}",                             // tmp = out & mask
                                             "bne {tmp}, {old}, 3f",                                 // if tmp != old { jump 'cmp-fail }
-                                            "xor {tmp}, {out}, {new}",                              // tmp = out ^ new
-                                            "and {tmp}, {tmp}, {mask}",                             // tmp &= mask
                                             "xor {tmp}, {tmp}, {out}",                              // tmp ^= out
+                                            "or {tmp}, {tmp}, {new}",                               // tmp |= new
                                             concat!("amocas.w", $order, " {out}, {tmp}, 0({dst})"), // atomic { if *dst == out { *dst = tmp }; out = sign_extend(*dst) }
                                             "bne {out}, {out_tmp}, 2b",                             // if out != out_tmp { jump 'retry }
                                             "and {tmp}, {out}, {mask}",                             // tmp = out & mask
@@ -902,9 +900,8 @@ macro_rules! atomic_sub_word {
                                             "mv {out_tmp}, {out}",                                  // out_tmp = out
                                             "and {tmp}, {out}, {mask}",                             // tmp = out & mask
                                             "bne {tmp}, {old}, 3f",                                 // if tmp != old { jump 'cmp-fail }
-                                            "xor {tmp}, {out}, {new}",                              // tmp = out ^ new
-                                            "and {tmp}, {tmp}, {mask}",                             // tmp &= mask
                                             "xor {tmp}, {tmp}, {out}",                              // tmp ^= out
+                                            "or {tmp}, {tmp}, {new}",                               // tmp |= new
                                             concat!("amocas.w", $order, " {out}, {tmp}, 0({dst})"), // atomic { if *dst == out { *dst = tmp }; out = sign_extend(*dst) }
                                             "bne {out}, {out_tmp}, 2b",                             // if out != out_tmp { jump 'retry }
                                             "and {tmp}, {out}, {mask}",                             // tmp = out & mask

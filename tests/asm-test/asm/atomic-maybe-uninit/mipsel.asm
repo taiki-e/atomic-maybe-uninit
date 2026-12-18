@@ -14,9 +14,8 @@ asm_test::compare_exchange::u8::acqrel_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -42,9 +41,8 @@ asm_test::compare_exchange::u8::seqcst_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -70,9 +68,8 @@ asm_test::compare_exchange::u8::acqrel_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -98,9 +95,8 @@ asm_test::compare_exchange::u8::acqrel_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -126,9 +122,8 @@ asm_test::compare_exchange::u8::acquire_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -154,9 +149,8 @@ asm_test::compare_exchange::u8::relaxed_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -182,9 +176,8 @@ asm_test::compare_exchange::u8::release_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -210,9 +203,8 @@ asm_test::compare_exchange::u8::seqcst_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -238,9 +230,8 @@ asm_test::compare_exchange::u8::seqcst_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -265,9 +256,8 @@ asm_test::compare_exchange::u8::acquire_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -292,9 +282,8 @@ asm_test::compare_exchange::u8::acquire_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -319,9 +308,8 @@ asm_test::compare_exchange::u8::relaxed_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -346,9 +334,8 @@ asm_test::compare_exchange::u8::relaxed_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -373,9 +360,8 @@ asm_test::compare_exchange::u8::release_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -401,9 +387,8 @@ asm_test::compare_exchange::u8::release_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -428,9 +413,8 @@ asm_test::compare_exchange::u16::acqrel_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -456,9 +440,8 @@ asm_test::compare_exchange::u16::seqcst_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -484,9 +467,8 @@ asm_test::compare_exchange::u16::acqrel_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -512,9 +494,8 @@ asm_test::compare_exchange::u16::acqrel_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -540,9 +521,8 @@ asm_test::compare_exchange::u16::acquire_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -568,9 +548,8 @@ asm_test::compare_exchange::u16::relaxed_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -596,9 +575,8 @@ asm_test::compare_exchange::u16::release_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -624,9 +602,8 @@ asm_test::compare_exchange::u16::seqcst_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -652,9 +629,8 @@ asm_test::compare_exchange::u16::seqcst_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -679,9 +655,8 @@ asm_test::compare_exchange::u16::acquire_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -706,9 +681,8 @@ asm_test::compare_exchange::u16::acquire_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -733,9 +707,8 @@ asm_test::compare_exchange::u16::relaxed_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -760,9 +733,8 @@ asm_test::compare_exchange::u16::relaxed_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -787,9 +759,8 @@ asm_test::compare_exchange::u16::release_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -815,9 +786,8 @@ asm_test::compare_exchange::u16::release_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1061,9 +1031,8 @@ asm_test::compare_exchange_weak::u8::acqrel_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1089,9 +1058,8 @@ asm_test::compare_exchange_weak::u8::seqcst_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1117,9 +1085,8 @@ asm_test::compare_exchange_weak::u8::acqrel_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1145,9 +1112,8 @@ asm_test::compare_exchange_weak::u8::acqrel_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1173,9 +1139,8 @@ asm_test::compare_exchange_weak::u8::acquire_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1201,9 +1166,8 @@ asm_test::compare_exchange_weak::u8::relaxed_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1229,9 +1193,8 @@ asm_test::compare_exchange_weak::u8::release_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1257,9 +1220,8 @@ asm_test::compare_exchange_weak::u8::seqcst_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1285,9 +1247,8 @@ asm_test::compare_exchange_weak::u8::seqcst_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1312,9 +1273,8 @@ asm_test::compare_exchange_weak::u8::acquire_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1339,9 +1299,8 @@ asm_test::compare_exchange_weak::u8::acquire_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1366,9 +1325,8 @@ asm_test::compare_exchange_weak::u8::relaxed_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1393,9 +1351,8 @@ asm_test::compare_exchange_weak::u8::relaxed_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1420,9 +1377,8 @@ asm_test::compare_exchange_weak::u8::release_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1448,9 +1404,8 @@ asm_test::compare_exchange_weak::u8::release_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1475,9 +1430,8 @@ asm_test::compare_exchange_weak::u16::acqrel_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1503,9 +1457,8 @@ asm_test::compare_exchange_weak::u16::seqcst_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1531,9 +1484,8 @@ asm_test::compare_exchange_weak::u16::acqrel_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1559,9 +1511,8 @@ asm_test::compare_exchange_weak::u16::acqrel_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1587,9 +1538,8 @@ asm_test::compare_exchange_weak::u16::acquire_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1615,9 +1565,8 @@ asm_test::compare_exchange_weak::u16::relaxed_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1643,9 +1592,8 @@ asm_test::compare_exchange_weak::u16::release_seqcst:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1671,9 +1619,8 @@ asm_test::compare_exchange_weak::u16::seqcst_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1699,9 +1646,8 @@ asm_test::compare_exchange_weak::u16::seqcst_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1726,9 +1672,8 @@ asm_test::compare_exchange_weak::u16::acquire_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1753,9 +1698,8 @@ asm_test::compare_exchange_weak::u16::acquire_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1780,9 +1724,8 @@ asm_test::compare_exchange_weak::u16::relaxed_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1807,9 +1750,8 @@ asm_test::compare_exchange_weak::u16::relaxed_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1834,9 +1776,8 @@ asm_test::compare_exchange_weak::u16::release_acquire:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
@@ -1862,9 +1803,8 @@ asm_test::compare_exchange_weak::u16::release_relaxed:
         and               $7,$2,$6
         bne               $7,$4,1f
         li                $7,0
-        xor               $7,$2,$5
-        and               $7,$7,$6
-        xor               $7,$7,$2
+        xor               $7,$2,$4
+        or                $7,$7,$5
         sc                $7,0($1)
         beqz              $7,0b
         nop
