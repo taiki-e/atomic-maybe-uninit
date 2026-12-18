@@ -72,10 +72,6 @@ unexpected_cfgs = { level = "warn", check-cfg = [
     # Known custom cfgs, excluding those that may be set by build script.
     # Public APIs, considered unstable unless documented as stable in readme.
     'cfg(atomic_maybe_uninit_no_outline_atomics)',
-    # arm: Use cp15_barrier instead of __kuser_memory_barrier on Armv6 Linux/Android.
-    # Armv6 binaries compiled with this cfg may cause problems when run on Armv7+ chips:
-    # https://github.com/rust-lang/rust/issues/60605
-    'cfg(atomic_maybe_uninit_use_cp15_barrier)',
     # These cfgs are auto-detected for known builtin targets and -C target-cpu
     # by the build script, but may need to be set manually, for example if the
     # CPU is specified in a custom target, since rustc does not have target

@@ -49,13 +49,6 @@ use crate::utils::MaybeUninit64;
 #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
 use crate::utils::Pair;
 
-#[cfg(atomic_maybe_uninit_use_cp15_barrier)]
-#[cfg(not(all(
-    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
-    not(any(target_feature = "mclass", atomic_maybe_uninit_target_feature = "mclass")),
-)))]
-compile_error!("atomic_maybe_uninit_use_cp15_barrier can only be used on Armv6+");
-
 cfg_sel!({
     #[cfg(any(
         any(target_feature = "v7", atomic_maybe_uninit_target_feature = "v7"),
@@ -129,14 +122,11 @@ cfg_sel!({
 });
 
 cfg_sel!({
-    #[cfg(all(
-        any(
-            target_feature = "v7",
-            atomic_maybe_uninit_target_feature = "v7",
-            target_feature = "mclass",
-            atomic_maybe_uninit_target_feature = "mclass",
-        ),
-        not(atomic_maybe_uninit_use_cp15_barrier),
+    #[cfg(any(
+        target_feature = "v7",
+        atomic_maybe_uninit_target_feature = "v7",
+        target_feature = "mclass",
+        atomic_maybe_uninit_target_feature = "mclass",
     ))]
     {
         use core::arch::asm as asm_use_dmb;
@@ -164,17 +154,11 @@ cfg_sel!({
             };
         }
     }
-    // We prefer __kuser_memory_barrier over cp15_barrier because cp15_barrier is
-    // trapped and emulated by default on Linux/Android with Armv8+ (or Armv7+?).
-    // https://github.com/rust-lang/rust/issues/60605
-    #[cfg(all(
-        any(target_os = "linux", target_os = "android"),
-        not(atomic_maybe_uninit_use_cp15_barrier),
-    ))]
+    // Pre-v6 Arm Linux/Android
+    #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
     {
         // https://github.com/torvalds/linux/blob/v6.19/Documentation/arch/arm/kernel_user_helpers.rst
         // __kuser_helper_version
-        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         const KUSER_HELPER_VERSION: usize = 0xFFFF0FFC;
         // __kuser_cmpxchg
         // https://github.com/torvalds/linux/blob/v2.6.12/arch/arm/kernel/entry-armv.S#L567-L660
@@ -187,9 +171,7 @@ cfg_sel!({
         //   (removed in kernel version 4.4: https://github.com/torvalds/linux/commit/db695c0509d6ec9046ee5e4c520a19fa17d9fce2)
         //   is enabled.
         // - inout: r0, in: r1, r2, lr, clobbered: r3, ip, flags
-        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         const KUSER_CMPXCHG: usize = 0xFFFF0FC0;
-        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         const _: () = assert!((KUSER_CMPXCHG - 32) == KUSER_MEMORY_BARRIER);
         // __kuser_memory_barrier
         // https://github.com/torvalds/linux/blob/v2.6.15/arch/arm/kernel/entry-armv.S#L614-L651
@@ -216,10 +198,8 @@ cfg_sel!({
         // - has SeqCst semantics (smp_dmb arm)
         // - push to the stack in all cases
         // - inout: r0, r1, lr, in: r2, clobbered: r3, flags
-        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         const KUSER_CMPXCHG64: usize = 0xFFFF0F60;
 
-        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         #[inline]
         fn kuser_helper_version() -> i32 {
             // SAFETY: core assumes that at least __kuser_memory_barrier (__kuser_helper_version >= 3) is
@@ -232,7 +212,6 @@ cfg_sel!({
         // TODO: Since Rust 1.64, the Linux kernel requirement for Rust when using std is 3.2+, so it
         // should be possible to convert this to debug_assert if the std feature is enabled on Rust 1.64+.
         // https://blog.rust-lang.org/2022/08/01/Increasing-glibc-kernel-requirements
-        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         #[inline]
         fn assert_has_kuser_cmpxchg64() {
             if kuser_helper_version() < 5 {
@@ -306,17 +285,7 @@ cfg_sel!({
                 )
             };
         }
-        #[cfg(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"))]
-        macro_rules! weak_release_fence {
-            (before_ll, $release:expr) => {
-                $release
-            };
-            (after_cmp, $release:expr) => {
-                ""
-            };
-        }
 
-        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         cfg_sel!({
             #[cfg(any(
                 target_feature = "thumb2",
@@ -380,7 +349,6 @@ cfg_sel!({
             }
         });
 
-        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         #[inline(always)]
         fn lsl(mut val: MaybeUninit<u32>, shift: u32) -> MaybeUninit<u32> {
             // SAFETY: calling LSL{,S} is safe
@@ -395,7 +363,6 @@ cfg_sel!({
             }
             val
         }
-        #[cfg(not(any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6")))]
         #[inline(always)]
         fn lsr(mut val: MaybeUninit<u32>, shift: u32) -> MaybeUninit<u32> {
             // SAFETY: calling LSR{,S} is safe
@@ -411,7 +378,7 @@ cfg_sel!({
             val
         }
     }
-    // Armv6 does not support DMB instruction, so use use special instruction equivalent to it.
+    // Armv6 (except Armv6-M) uses the CP15 equivalent of DMB, as LLVM does.
     //
     // Refs:
     // - https://reviews.llvm.org/D5386
@@ -433,6 +400,8 @@ cfg_sel!({
                 )
             };
         }
+        // An emulated CP15 barrier can clear the exclusive monitor.
+        // https://github.com/rust-lang/rust/issues/60605
         macro_rules! weak_release_fence {
             (before_ll, $release:expr) => {
                 $release
@@ -464,16 +433,13 @@ macro_rules! atomic_load_store {
             #[cfg_attr(
                 all(
                     any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+                    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
                     not(any(
                         target_feature = "v7",
                         atomic_maybe_uninit_target_feature = "v7",
                         target_feature = "mclass",
                         atomic_maybe_uninit_target_feature = "mclass",
                     )),
-                    any(
-                        atomic_maybe_uninit_use_cp15_barrier,
-                        not(any(target_os = "linux", target_os = "android")),
-                    ),
                 ),
                 instruction_set(arm::a32) // needed for cp15 barrier
             )]
@@ -513,16 +479,13 @@ macro_rules! atomic_load_store {
             #[cfg_attr(
                 all(
                     any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+                    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
                     not(any(
                         target_feature = "v7",
                         atomic_maybe_uninit_target_feature = "v7",
                         target_feature = "mclass",
                         atomic_maybe_uninit_target_feature = "mclass",
                     )),
-                    any(
-                        atomic_maybe_uninit_use_cp15_barrier,
-                        not(any(target_os = "linux", target_os = "android")),
-                    ),
                 ),
                 instruction_set(arm::a32) // needed for cp15 barrier
             )]
@@ -572,16 +535,13 @@ macro_rules! atomic {
             #[cfg_attr(
                 all(
                     any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+                    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
                     not(any(
                         target_feature = "v7",
                         atomic_maybe_uninit_target_feature = "v7",
                         target_feature = "mclass",
                         atomic_maybe_uninit_target_feature = "mclass",
                     )),
-                    any(
-                        atomic_maybe_uninit_use_cp15_barrier,
-                        not(any(target_os = "linux", target_os = "android")),
-                    ),
                 ),
                 instruction_set(arm::a32) // needed for LL/SC and cp15 barrier
             )]
@@ -653,16 +613,13 @@ macro_rules! atomic {
             #[cfg_attr(
                 all(
                     any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+                    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
                     not(any(
                         target_feature = "v7",
                         atomic_maybe_uninit_target_feature = "v7",
                         target_feature = "mclass",
                         atomic_maybe_uninit_target_feature = "mclass",
                     )),
-                    any(
-                        atomic_maybe_uninit_use_cp15_barrier,
-                        not(any(target_os = "linux", target_os = "android")),
-                    ),
                 ),
                 instruction_set(arm::a32) // needed for LL/SC and cp15 barrier
             )]
@@ -785,16 +742,13 @@ macro_rules! atomic {
             #[cfg_attr(
                 all(
                     any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+                    any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
                     not(any(
                         target_feature = "v7",
                         atomic_maybe_uninit_target_feature = "v7",
                         target_feature = "mclass",
                         atomic_maybe_uninit_target_feature = "mclass",
                     )),
-                    any(
-                        atomic_maybe_uninit_use_cp15_barrier,
-                        not(any(target_os = "linux", target_os = "android")),
-                    ),
                 ),
                 instruction_set(arm::a32) // needed for LL/SC and cp15 barrier
             )]
@@ -1057,16 +1011,13 @@ impl AtomicLoad for u64 {
     #[cfg_attr(
         all(
             any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
             not(any(
                 target_feature = "v7",
                 atomic_maybe_uninit_target_feature = "v7",
                 target_feature = "mclass",
                 atomic_maybe_uninit_target_feature = "mclass",
             )),
-            any(
-                atomic_maybe_uninit_use_cp15_barrier,
-                not(any(target_os = "linux", target_os = "android")),
-            ),
         ),
         instruction_set(arm::a32) // needed for LL and cp15 barrier
     )]
@@ -1137,16 +1088,13 @@ impl AtomicStore for u64 {
     #[cfg_attr(
         all(
             any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
             not(any(
                 target_feature = "v7",
                 atomic_maybe_uninit_target_feature = "v7",
                 target_feature = "mclass",
                 atomic_maybe_uninit_target_feature = "mclass",
             )),
-            any(
-                atomic_maybe_uninit_use_cp15_barrier,
-                not(any(target_os = "linux", target_os = "android")),
-            ),
         ),
         instruction_set(arm::a32) // needed for LL/SC and cp15 barrier
     )]
@@ -1206,16 +1154,13 @@ impl AtomicSwap for u64 {
     #[cfg_attr(
         all(
             any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
             not(any(
                 target_feature = "v7",
                 atomic_maybe_uninit_target_feature = "v7",
                 target_feature = "mclass",
                 atomic_maybe_uninit_target_feature = "mclass",
             )),
-            any(
-                atomic_maybe_uninit_use_cp15_barrier,
-                not(any(target_os = "linux", target_os = "android")),
-            ),
         ),
         instruction_set(arm::a32) // needed for LL/SC and cp15 barrier
     )]
@@ -1297,16 +1242,13 @@ impl AtomicCompareExchange for u64 {
     #[cfg_attr(
         all(
             any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
             not(any(
                 target_feature = "v7",
                 atomic_maybe_uninit_target_feature = "v7",
                 target_feature = "mclass",
                 atomic_maybe_uninit_target_feature = "mclass",
             )),
-            any(
-                atomic_maybe_uninit_use_cp15_barrier,
-                not(any(target_os = "linux", target_os = "android")),
-            ),
         ),
         instruction_set(arm::a32) // needed for LL/SC and cp15 barrier
     )]
@@ -1529,16 +1471,13 @@ impl AtomicCompareExchange for u64 {
     #[cfg_attr(
         all(
             any(target_feature = "thumb-mode", atomic_maybe_uninit_target_feature = "thumb-mode"),
+            any(target_feature = "v6", atomic_maybe_uninit_target_feature = "v6"),
             not(any(
                 target_feature = "v7",
                 atomic_maybe_uninit_target_feature = "v7",
                 target_feature = "mclass",
                 atomic_maybe_uninit_target_feature = "mclass",
             )),
-            any(
-                atomic_maybe_uninit_use_cp15_barrier,
-                not(any(target_os = "linux", target_os = "android")),
-            ),
         ),
         instruction_set(arm::a32) // needed for LL/SC and cp15 barrier
     )]

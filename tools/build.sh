@@ -463,11 +463,6 @@ build() {
         RUSTFLAGS="${target_rustflags} -C target-feature=+lse2,+lse128,+rcpc3" \
         x_cargo "${args[@]}" "$@"
       ;;
-    arm-unknown-linux-gnueabi*)
-      CARGO_TARGET_DIR="${target_dir}/cp15-barrier" \
-        RUSTFLAGS="${target_rustflags} --cfg atomic_maybe_uninit_use_cp15_barrier" \
-        x_cargo "${args[@]}" "$@"
-      ;;
     powerpc-*)
       CARGO_TARGET_DIR="${target_dir}/msync" \
         RUSTFLAGS="${target_rustflags} -C target-feature=+msync" \
