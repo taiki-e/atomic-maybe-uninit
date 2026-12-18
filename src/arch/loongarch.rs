@@ -82,6 +82,34 @@ fn srl_w(mut val: MaybeUninit<u32>, shift: RegSize) -> MaybeUninit<u32> {
     }
     val
 }
+// The generic LoongArch32 target is LA32R, which lacks BEQZ and ANDN.
+// https://github.com/llvm/llvm-project/blob/llvmorg-23.1.0/llvm/lib/Target/LoongArch/LoongArchInstrInfo.td#L953-L990
+#[cfg(target_arch = "loongarch32")]
+macro_rules! beqz {
+    ($v:tt, $label:tt) => {
+        concat!("beq ", $v, ", $zero, ", $label)
+    };
+}
+#[cfg(target_arch = "loongarch64")]
+#[allow(unused_macros)] // unused if AMOs cover all widths
+macro_rules! beqz {
+    ($v:tt, $label:tt) => {
+        concat!("beqz ", $v, ", ", $label)
+    };
+}
+#[cfg(all(target_arch = "loongarch32", not(target_feature = "32s")))]
+macro_rules! andn {
+    ($out:tt, $a:tt, $b:tt) => {
+        concat!("nor ", $out, ", ", $b, ", $zero\nand ", $out, ", ", $a, ", ", $out)
+    };
+}
+#[cfg(any(target_arch = "loongarch64", target_feature = "32s"))]
+#[allow(unused_macros)] // unused if AMOs cover all widths
+macro_rules! andn {
+    ($out:tt, $a:tt, $b:tt) => {
+        concat!("andn ", $out, ", ", $a, ", ", $b)
+    };
+}
 #[cfg(target_arch = "loongarch32")]
 macro_rules! sign_extend {
     ($val:expr, u32) => {
@@ -383,7 +411,7 @@ macro_rules! atomic {
                             concat!("ll.", $suffix, " {out}, {dst}, 0"),  // atomic { out = sign_extend(*dst); LL = dst }
                             "move {tmp}, {val}",                          // tmp = val
                             concat!("sc.", $suffix, " {tmp}, {dst}, 0"),  // atomic { if LL == dst { *dst = tmp; tmp = 1 } else { tmp = 0 }; LL = None }
-                            "beqz {tmp}, 2b",                             // if tmp == 0 { jump 'retry }
+                            beqz!("{tmp}", "2b"),                         // if tmp == 0 { jump 'retry }
                         dst = in(reg) ptr_reg!(dst),
                         val = in(reg) val,
                         out = out(reg) out,
@@ -426,7 +454,7 @@ macro_rules! atomic {
                                     "bne {out}, {old}, 3f",                      // if out != old { jump 'cmp-fail }
                                     "move {tmp}, {new}",                         // tmp = new
                                     concat!("sc.", $suffix, " {tmp}, {dst}, 0"), // atomic { if LL == dst { *dst = tmp; tmp = 1 } else { tmp = 0 }; LL = None }
-                                    "beqz {tmp}, 2b",                            // if tmp == 0 { jump 'retry }
+                                    beqz!("{tmp}", "2b"),                        // if tmp == 0 { jump 'retry }
                                     "b 4f",                                      // jump 'success
                                 "3:", // 'cmp-fail:
                                     $failure_fence,                              // fence
@@ -493,11 +521,11 @@ macro_rules! atomic_sub_word {
                     // See also create_sub_word_mask_values.
                     asm!(
                         "2:", // 'retry:
-                            "ll.w {out}, {dst}, 0",      // atomic { out = sign_extend(*dst); LL = dst }
-                            "andn {tmp}, {out}, {mask}", // tmp = out & !mask
-                            "or {tmp}, {tmp}, {val}",    // tmp |= val
-                            "sc.w {tmp}, {dst}, 0",      // atomic { if LL == dst { *dst = tmp; tmp = 1 } else { tmp = 0 }; LL = None }
-                            "beqz {tmp}, 2b",            // if tmp == 0 { jump 'retry }
+                            "ll.w {out}, {dst}, 0",            // atomic { out = sign_extend(*dst); LL = dst }
+                            andn!("{tmp}", "{out}", "{mask}"), // tmp = out & !mask
+                            "or {tmp}, {tmp}, {val}",          // tmp |= val
+                            "sc.w {tmp}, {dst}, 0",            // atomic { if LL == dst { *dst = tmp; tmp = 1 } else { tmp = 0 }; LL = None }
+                            beqz!("{tmp}", "2b"),              // if tmp == 0 { jump 'retry }
                         dst = in(reg) ptr_reg!(dst),
                         val = in(reg) sll_w!(crate::utils::extend32::$ty::zero(val), shift),
                         out = out(reg) out,
@@ -543,10 +571,10 @@ macro_rules! atomic_sub_word {
                                     "ll.w {out}, {dst}, 0",      // atomic { out = sign_extend(*dst); LL = dst }
                                     "and {tmp}, {out}, {mask}",  // tmp = out & mask
                                     "bne {tmp}, {old}, 3f",      // if tmp != old { jump 'cmp-fail }
-                                    "andn {tmp}, {out}, {mask}", // tmp = out & !mask
+                                    "xor {tmp}, {tmp}, {out}",   // tmp ^= out
                                     "or {tmp}, {tmp}, {new}",    // tmp |= new
                                     "sc.w {tmp}, {dst}, 0",      // atomic { if LL == dst { *dst = tmp; tmp = 1 } else { tmp = 0 }; LL = None }
-                                    "beqz {tmp}, 2b",            // if tmp == 0 { jump 'retry }
+                                    beqz!("{tmp}", "2b"),        // if tmp == 0 { jump 'retry }
                                     "b 4f",                      // jump 'success
                                 "3:", // 'cmp-fail:
                                     $failure_fence,              // fence

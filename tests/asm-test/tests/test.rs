@@ -86,6 +86,8 @@ fn test() {
         Revision::new("hexagon", "hexagon-unknown-linux-musl"),
         // LoongArch32 and LoongArch64
         Revision::new("loongarch32", "loongarch32-unknown-none"),
+        Revision::new("loongarch32_32s", "loongarch32-unknown-none")
+            .rustc_args(["-C", "target-feature=+32s"]),
         Revision::new("loongarch64", "loongarch64-unknown-linux-gnu"),
         Revision::new("loongarch64_lam_bh", "loongarch64-unknown-linux-gnu")
             .rustc_args(["-C", "target-feature=+lam-bh"]),
