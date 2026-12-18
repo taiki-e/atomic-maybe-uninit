@@ -458,18 +458,22 @@ jobs:
           )
           printf '%s\n' "${HOME}"/riscv-isa-sim/bin >>"${GITHUB_PATH}"
           printf '%s\n' "${HOME}"/gcc-riscv64-linux-musl/bin >>"${GITHUB_PATH}"
-          qemu_version=11.1.4-patched.0
-          retry curl --proto '=https' --tlsv1.2 -fsSL --retry 10 "https://github.com/taiki-e/qemu/releases/download/v${qemu_version}/qemu-system-x86_64-linux.tar.zst" \
-            | tar xf - --zstd
+          qemu_version=11.2.0-patched.1
+          retry curl --proto '=https' --tlsv1.2 -fsSL --retry 10 -o qemu-system.tar.zst \
+            "https://github.com/taiki-e/qemu/releases/download/v${qemu_version}/qemu-system-x86_64-linux.tar.zst"
+          sha256sum -c - >/dev/null <<<'ce97c7d9e7dc693ed8ab2427c113e8998ba7dc143ed19b89e66b9a378a5574d4 *qemu-system.tar.zst'
+          zstd -dc qemu-system.tar.zst | tar xf -
           sudo cp -r -- qemu/. /usr/local/
-          rm -rf -- ./qemu
+          rm -rf -- ./qemu ./qemu-system.tar.zst
           # Patched QEMU for LoongArch semihosting
           printf 'LOONGARCH_QEMU_BIN_DIR=/usr/local/bin\n' >>"${GITHUB_ENV}"
           if [[ "${RUST}" == "nightly"* ]]; then
-            retry curl --proto '=https' --tlsv1.2 -fsSL --retry 10 "https://github.com/taiki-e/qemu/releases/download/v${qemu_version}/qemu-user-x86_64-linux.tar.zst" \
-              | tar xf - --zstd
+            retry curl --proto '=https' --tlsv1.2 -fsSL --retry 10 -o qemu-user.tar.zst \
+              "https://github.com/taiki-e/qemu/releases/download/v${qemu_version}/qemu-user-x86_64-linux.tar.zst"
+            sha256sum -c - >/dev/null <<<'6d665d18b966af494ab46a01ca644d032e936451985e54119cf343288c309188 *qemu-user.tar.zst'
+            zstd -dc qemu-user.tar.zst | tar xf -
             sudo mv -- qemu-user/bin/qemu-* /usr/local/bin/
-            rm -rf -- ./qemu-user
+            rm -rf -- ./qemu-user ./qemu-user.tar.zst
             if [[ "${RUST}" != "nightly-2023-08-24" ]]; then
               mkdir -p -- "${HOME}"/{msp430-gcc,sparc-bcc-gcc,tsim}
               if [[ "${RUST}" != "nightly-2025-08-06" ]]; then

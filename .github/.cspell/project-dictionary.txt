@@ -101,6 +101,7 @@ memw
 mfcr
 mfence
 mgba
+microbit
 mmap
 movi
 movlps
