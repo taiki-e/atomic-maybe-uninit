@@ -457,7 +457,7 @@ jobs:
             "https://github.com/taiki-e/qemu/releases/download/v${qemu_version}/qemu-system-x86_64-linux.tar.zst"
           sha256sum -c - >/dev/null <<<'ce97c7d9e7dc693ed8ab2427c113e8998ba7dc143ed19b89e66b9a378a5574d4 *qemu-system.tar.zst'
           zstd -dc qemu-system.tar.zst | tar xf -
-          sudo cp -r -- qemu/. /usr/local/
+          sudo cp -R -- qemu/. /usr/local/
           rm -rf -- ./qemu ./qemu-system.tar.zst
           # Patched QEMU for LoongArch semihosting
           printf 'LOONGARCH_QEMU_BIN_DIR=/usr/local/bin\n' >>"${GITHUB_ENV}"
