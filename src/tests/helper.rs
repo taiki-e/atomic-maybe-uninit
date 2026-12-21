@@ -1307,9 +1307,11 @@ impl<T: raw::AtomicLoad + PartialEq + core::fmt::Debug> Array<T> {
         for (i, a) in self.arr.0.iter().enumerate().take(self.arr.0.len()) {
             if i != idx {
                 assert_eq!(
+                    // Read via raw pointer so that a broken atomic load cannot hide a bad write.
+                    // SAFETY: Only this thread accesses the array.
                     unsafe { (*a.as_ptr()).assume_init() },
                     base,
-                    "value at index {i} has changed, but must not change other than value at index {idx}"
+                    "value at index {i} changed when accessing index {idx}"
                 );
             }
         }
