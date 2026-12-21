@@ -4,7 +4,7 @@ set -CeEuo pipefail
 IFS=$'\n\t'
 trap -- 's=$?; printf >&2 "%s\n" "${0##*/}:${LINENO}: \`${BASH_COMMAND}\` exit with ${s}"; exit ${s}' ERR
 trap -- 'printf >&2 "%s\n" "${0##*/}: trapped SIGINT"; exit 1' SIGINT
-cd -- "$(dirname -- "$0")"/..
+CDPATH='' cd -P -- "$(dirname -- "$0")"/..
 
 # USAGE:
 #    ./tools/no-std.sh [+toolchain] [target]...
@@ -373,7 +373,7 @@ run() {
   esac
 
   (
-    cd -- "${test_dir}"
+    CDPATH='' cd -P -- "${test_dir}"
     case "${target}" in
       bpf*) ;;
       *)
