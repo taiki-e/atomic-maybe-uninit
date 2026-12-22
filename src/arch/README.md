@@ -215,7 +215,7 @@ The following instructions are atomic if the address is properly aligned and the
     - ISA 2.07B: included in the requirements of server processors as Load/Store Quadword category
     - ISA 3.1C: included in the Linux Compliancy subset and AIX Compliancy subset
   - plq/pstq: 128-bit load/store (powerpc64-only)<br>
-    (Note: Not mentioned in "Single-Copy Atomicity" section, but GCC [uses them for 128-bit load/store](https://github.com/gcc-mirror/gcc/commit/3bcdb5dec72b6d7b197821c2b814bc9fc07f4628))<br>
+    (Note: Not mentioned in "Single-Copy Atomicity" section, but GCC [uses them for 128-bit load/store](https://github.com/gnutools/gcc/commit/3bcdb5dec72b6d7b197821c2b814bc9fc07f4628))<br>
     Compatibility: ISA 3.1 or later
     - ISA 3.1C: included in the Linux Compliancy subset and AIX Compliancy subset
 

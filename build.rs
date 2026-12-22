@@ -520,8 +520,8 @@ fn main() {
                         // However, enabling them without zaamo or a is not allowed in LLVM 19, so we can assume
                         // zaamo is available when zabha is enabled).
                         // https://github.com/llvm/llvm-project/commit/956361ca080a689a96b6552d28681aaf0ad2f494
-                        // https://github.com/gcc-mirror/gcc/commit/7b2b2e3d660edc8ef3a8cfbdfc2b0fd499459601
-                        // https://github.com/gcc-mirror/gcc/commit/11c2453a16b725b7fb67778e1ab4636a51a1217d
+                        // https://github.com/gnutools/gcc/commit/7b2b2e3d660edc8ef3a8cfbdfc2b0fd499459601
+                        // https://github.com/gnutools/gcc/commit/11c2453a16b725b7fb67778e1ab4636a51a1217d
                         // https://github.com/rust-lang/rust/pull/130877
                         dep!(zaamo);
                     }
@@ -664,7 +664,7 @@ fn main() {
             if let Some(cpu) = rustflags.target_cpu {
                 // LLVM and GCC recognize the same names:
                 // https://github.com/llvm/llvm-project/blob/llvmorg-23.1.0-rc3/llvm/lib/Target/SystemZ/SystemZProcessors.td
-                // https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/s390/s390.opt#L58-L128
+                // https://github.com/gnutools/gcc/blob/releases/gcc-16.2.0/gcc/config/s390/s390.opt#L58-L128
                 if let Some(v) = cpu.strip_prefix("arch") {
                     if let Ok(v) = v.parse::<u32>() {
                         arch_version = v;
