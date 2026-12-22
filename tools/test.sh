@@ -281,7 +281,7 @@ case "${cmd}" in
     cat >|tmp/valgrind-cross <<EOF
 #!/usr/bin/env bash
 set -CeEuxo pipefail
-docker run --rm --init --user "$(id -u):$(id -g)" \\
+exec docker run --rm --init --user "$(id -u):$(id -g)" \\
   --privileged \\
   --mount type=bind,source=${workspace_dir},target=${workspace_dir} --workdir ${workspace_dir} \\
   -e CI -e GITHUB_ACTIONS -e RUST_BACKTRACE -e RUST_TEST_THREADS \\
