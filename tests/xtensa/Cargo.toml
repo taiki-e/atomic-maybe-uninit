@@ -10,7 +10,7 @@ atomic-maybe-uninit = { path = "../.." }
 
 esp-bootloader-esp-idf = "0.7"
 esp-hal = "1"
-esp-println = { version = "0.18", default-features = false, features = ["uart"] }
+esp-println = { version = "0.19", default-features = false, features = ["uart"] }
 paste = "1"
 
 [lints]
