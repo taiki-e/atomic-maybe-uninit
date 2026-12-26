@@ -42,6 +42,7 @@ devkitc
 devkitm
 doubleword
 DWCAS
+DYLD
 eors
 espup
 fild
@@ -195,5 +196,4 @@ zacas
 zalasr
 Zallow
 zalrsc
-Zjson
 ztso
