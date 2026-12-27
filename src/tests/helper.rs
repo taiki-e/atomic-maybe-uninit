@@ -421,8 +421,8 @@ macro_rules! __test_atomic {
                 .collect::<Vec<_>>();
             let set = &data1
                 .iter()
+                .chain(data2.iter())
                 .flat_map(|v| v.iter().copied())
-                .chain(data2.iter().flat_map(|v| v.iter().copied()))
                 .collect::<BTreeSet<_>>();
             let a = &AtomicMaybeUninit::<$ty>::from(data2[0][rng.usize(0..iterations)]);
             #[cfg(valgrind)]
@@ -924,8 +924,8 @@ macro_rules! __test_atomic {
                 .collect::<Vec<_>>();
             let set = &data1
                 .iter()
+                .chain(data2.iter())
                 .flat_map(|v| v.iter().copied())
-                .chain(data2.iter().flat_map(|v| v.iter().copied()))
                 .collect::<BTreeSet<_>>();
             let a = &AtomicMaybeUninit::<$ty>::from(data2[0][rng.usize(0..iterations)]);
             #[cfg(valgrind)]
@@ -1002,8 +1002,8 @@ macro_rules! __test_atomic {
                 .collect::<Vec<_>>();
             let set = &data1
                 .iter()
+                .chain(data2.iter())
                 .flat_map(|v| v.iter().copied())
-                .chain(data2.iter().flat_map(|v| v.iter().copied()))
                 .collect::<BTreeSet<_>>();
             let a = &AtomicMaybeUninit::<$ty>::from(data2[0][rng.usize(0..iterations)]);
             #[cfg(valgrind)]
