@@ -227,6 +227,21 @@ while IFS= read -r cpu; do
   fi
 done < <(grep -E '^    ' <<<"${cpus}" | sed -E 's/^    //g; s/ .*//g; /^native$/d')
 
+target=armv4t-unknown-linux-gnueabi
+arm_cpu_features=()
+cpus=$(rustc --print target-cpus --target "${target}")
+while IFS= read -r cpu; do
+  cfgs=$(rustc --print cfg --target "${target}" -C target-cpu="${cpu}")
+  features=''
+  for feature in v5te v6 v7 thumb2 mclass thumb-mode acquire-release; do
+    if [[ "${cfgs}" == *"target_feature=\"${feature}\""* ]]; then
+      features+="\"${feature}\", "
+    fi
+  done
+  [[ -n "${features}" ]] || continue
+  arm_cpu_features+=("    (\"${cpu}\", &[${features%, }]),")
+done < <(grep -E '^    ' <<<"${cpus}" | sed -E 's/^    //g; s/ .*//g; /^(native|generic)$/d' | LC_ALL=C sort -u)
+
 arm_but_thumb_mode=()
 thumb_but_arm_mode=()
 while IFS= read -r target; do
@@ -300,3 +315,8 @@ print_list AVR_TINYENCODING_CPU "${avr_tinyencoding[@]}"
 print_list AVR_RMW_CPU "${avr_rmw[@]}"
 print_list AVR_LOWBYTEFIRST_CPU "${avr_lowbytefirst[@]}"
 print_list ARM_BUT_THUMB_MODE "${arm_but_thumb_mode[@]}"
+cat >>"${build_file}" <<EOF
+pub(crate) static ARM_CPU_FEATURES: &[(&str, &[&str])] = &[
+${arm_cpu_features[*]}
+];
+EOF

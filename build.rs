@@ -386,9 +386,20 @@ fn main() {
                 let mut thumb_mode =
                     target.starts_with("thumb") || generated::ARM_BUT_THUMB_MODE.contains(&target);
                 let mut thumb2 = v7;
+                if let Some(features) = rustflags.target_cpu.and_then(|cpu| {
+                    generated::ARM_CPU_FEATURES
+                        .iter()
+                        .find_map(|&(name, features)| (name == cpu).then_some(features))
+                }) {
+                    v5te |= features.contains(&"v5te");
+                    v6 |= features.contains(&"v6");
+                    v7 |= features.contains(&"v7");
+                    thumb2 |= features.contains(&"thumb2");
+                    thumb_mode |= features.contains(&"thumb-mode");
+                    mclass |= features.contains(&"mclass");
+                    acquire_release |= features.contains(&"acquire-release");
+                }
                 let no_unstable = needs_target_feature_fallback(&version, None);
-                // TODO: Handles cases where a specific target cpu
-                // implicitly enables target feature.
                 for &(enabled, name) in &rustflags.target_feature {
                     // See comment in aarch64 case.
                     macro_rules! dep {
